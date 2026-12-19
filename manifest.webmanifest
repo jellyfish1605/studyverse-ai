@@ -1,0 +1,20 @@
+{
+  "id": "/studyverse-ai/",
+  "name": "STUDYVERSE AI",
+  "short_name": "STUDYVERSE",
+  "description": "Your learning universe — study planner, notes, flashcards and quizzes.",
+  "start_url": "/studyverse-ai/",
+  "scope": "/studyverse-ai/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7ff",
+  "theme_color": "#6554d9",
+  "icons": [
+    {
+      "src": "/studyverse-ai/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
