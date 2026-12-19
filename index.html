@@ -1,182 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7657d5">
-<title>STUDYVERSE AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6554d9">
+<title>STUDYVERSE AI — Your learning universe</title>
 <style>
-:root{--bg:#f5f2ff;--card:#fff;--ink:#30264b;--primary:#7657d5;--soft:#eee8ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;transition:.3s}
-header{padding:20px;background:linear-gradient(125deg,#7657d5,#b78be9);color:white;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800}
-header h1{font-size:25px;margin:24px 0 6px}
-header p{margin:5px 0 18px}
-.banner{background:#ffffff2b;padding:13px;border-radius:15px}
-main{padding:16px;max-width:850px;margin:auto}
-.section{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}
-h2{font-size:19px;margin:0}
-button,select,input{font:inherit}
-button{border:0;border-radius:12px;padding:11px 14px;background:var(--primary);color:white;cursor:pointer}
-select,input{border:1px solid #ddd;border-radius:10px;padding:11px;background:white;color:#30264b;max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:var(--card);padding:16px;border-radius:17px;box-shadow:0 3px 14px #39246b0d}
-.subject{font-weight:bold;min-height:100px}
-.subject span{font-size:28px;display:block;margin-bottom:10px}
-.small{font-size:12px;opacity:.7}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.task{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px}
-.task:last-child{border:0}
-.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{padding:10px 2px;border-radius:9px;background:var(--soft);cursor:pointer;font-size:13px}
-.day.active{background:var(--primary);color:white}
-.day.has{outline:2px solid #e6a44c}
-.panel{background:var(--card);padding:15px;border-radius:17px}
-input,select{width:100%;margin:5px 0 10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{font-size:13px}
-nav{position:sticky;bottom:0;background:var(--card);display:flex;justify-content:space-around;padding:10px 3px;border-top:1px solid #ddd}
-nav button{background:transparent;color:var(--ink);padding:8px;font-size:12px}
-nav button:focus{background:var(--soft)}
-footer{text-align:center;padding:20px;font-size:12px;opacity:.65}
-#notice{font-size:13px;color:var(--primary);margin-top:8px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}header,main{padding-left:max(22px,calc((100% - 850px)/2));padding-right:max(22px,calc((100% - 850px)/2))}}
-</style>
-</head>
+:root{--bg:#f6f7ff;--panel:#fff;--ink:#24233a;--muted:#777891;--line:#e9e9f3;--brand:#6554d9;--soft:#eeebff;--mint:#e4f8ef;--peach:#fff0e6;--blue:#e8f3ff;--shadow:0 12px 35px #302c6410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0} .app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:10px;align-items:center;padding:0 8px;font-weight:850;font-size:19px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#6755dc,#aa8af6);display:grid;place-items:center;color:white;font-size:21px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:var(--muted);text-align:left;padding:11px 13px;border-radius:12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--soft);color:var(--brand);font-weight:700}.side-note{margin-top:auto;background:linear-gradient(145deg,#f0edff,#fdf3ff);border-radius:17px;padding:16px;font-size:13px;color:#61558d}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:750}.top h1{font-size:clamp(23px,3vw,32px);margin:3px 0 0;letter-spacing:-1px}.top-actions{display:flex;gap:9px;align-items:center}.pill,.btn{border-radius:12px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}.btn.primary{background:var(--brand);color:white;border-color:var(--brand);font-weight:700}.btn.soft{background:var(--soft);color:var(--brand);border-color:transparent}.hero{background:linear-gradient(115deg,#6554d9,#927ce9 62%,#b49af4);color:white;border-radius:23px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);overflow:hidden}.hero h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:7px 0}.hero p{margin:0;color:#f1edff;max-width:540px}.hero .btn{background:white;color:#5544c7;border:0;margin-top:17px;font-weight:750}.hero-art{font-size:82px;opacity:.95;padding:0 22px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 25px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--muted)}.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.subject{border-radius:17px;padding:16px;border:1px solid var(--line);background:var(--panel);text-align:left;color:var(--ink);transition:.15s}.subject:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.subject .emoji{font-size:27px}.subject b{display:block;margin:7px 0 1px}.subject small{color:var(--muted)}.layout2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tool{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:15px;text-align:left;color:var(--ink)}.tool:hover{border-color:#b9afff;background:#fbfaff}.tool span{font-size:23px}.tool b{display:block;margin:7px 0 2px}.tool small{color:var(--muted)}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--brand);width:17px;height:17px}.task.done span{text-decoration:line-through;color:var(--muted)}.progress{height:8px;background:#eeedf5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6755dc,#a28af3);width:0}.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea,input,select,textarea{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:11px;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9d90ef;box-shadow:0 0 0 3px #6554d91a}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.item small{color:var(--muted);display:block}.tiny{padding:6px 9px;border-radius:9px;background:var(--soft);color:var(--brand)}.danger{background:#fff0f0;color:#bf4d59}.flashcard{min-height:190px;border-radius:18px;background:linear-gradient(145deg,#eeeaff,#f9f6ff);display:grid;place-items:center;text-align:center;padding:25px;font-size:22px;font-weight:750;cursor:pointer}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:9px 2px;border-radius:10px;text-align:center;background:#f7f6fc;font-size:13px;min-height:42px}.day.head{background:transparent;color:var(--muted);font-weight:700;min-height:auto}.day.mark{background:var(--soft);color:var(--brand);font-weight:800}.notice{padding:12px 14px;border-radius:12px;background:#fff8e8;color:#795c23;font-size:13px;margin-top:12px}.mobile-nav{display:none}.timer{font-size:48px;font-weight:850;letter-spacing:-2px;text-align:center;margin:15px}.empty{color:var(--muted);padding:20px;text-align:center}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+body.dark{--bg:#171725;--panel:#222235;--ink:#f3f1ff;--muted:#aaa8c2;--line:#38374f;--soft:#373052;--mint:#203a31;--peach:#3b2c27;--blue:#25354a;--shadow:0 12px 35px #0002}body.dark .hero{filter:saturate(.9)}body.dark .side-note{background:#302b48;color:#d4ccff}body.dark .day{background:#302f45}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:20px 16px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{background:transparent;color:var(--muted);font-size:11px;display:grid;justify-items:center;gap:2px}.mobile-nav button.active{color:var(--brand);font-weight:800}.mobile-nav span{font-size:19px}.layout2{grid-template-columns:1fr}}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:21px}.hero-art{font-size:55px;padding:0}.fields{grid-template-columns:1fr}.top-actions .pill{display:none}.top h1{font-size:24px}}
+</style></head>
 <body>
-<header>
- <div class="top"><div class="logo">✦ STUDYVERSE AI</div><button onclick="changeColour()">🎨 Theme</button></div>
- <h1 id="welcome">Hello, Learner! 🌟</h1>
- <p>Your space to learn, plan and shine.</p>
- <div class="banner"><b id="season">✨ Your learning universe</b><br><span id="quote">Small steps every day create big achievements.</span></div>
-</header>
-<main>
- <div class="section"><h2>📚 Explore Subjects</h2><span class="small">Your study space</span></div>
- <div class="grid">
-  <div class="card subject">🔬<span>Physics</span><div class="small">Explore concepts</div></div>
-  <div class="card subject">🧪<span>Chemistry</span><div class="small">Learn and practise</div></div>
-  <div class="card subject">🧬<span>Biology</span><div class="small">Discover life</div></div>
-  <div class="card subject">➗<span>Mathematics</span><div class="small">Build confidence</div></div>
-  <div class="card subject">📖<span>English</span><div class="small">Read and write</div></div>
-  <div class="card subject">🌏<span>Humanities</span><div class="small">Understand the world</div></div>
-  <div class="card subject">📊<span>Commerce</span><div class="small">Business and finance</div></div>
-  <div class="card subject">📝<span>Other subjects</span><div class="small">Your learning journey</div></div>
- </div>
-
- <div class="section"><h2>⏰ Today's timetable</h2><button onclick="addTask()">＋ Add</button></div>
- <div class="panel" id="timetable">
-  <div class="task"><span>📘 Mathematics</span><span>4:00 PM</span></div>
-  <div class="task"><span>🔬 Science revision</span><span>5:00 PM</span></div>
-  <div class="task"><span>📖 Reading time</span><span>6:00 PM</span></div>
- </div>
-
- <div class="section"><h2>🔔 Study reminder</h2></div>
- <div class="panel">
-  <p class="small">Choose a time for a reminder. Keep this page open for the demo alert.</p>
-  <div class="row"><input type="time" id="alarm" style="flex:1"><button onclick="setAlarm()">Set reminder</button></div>
-  <div id="notice"></div>
- </div>
-
- <div class="section"><h2>🗓️ My Life Calendar</h2></div>
- <div class="panel">
-  <div class="row"><button onclick="moveMonth(-1)">‹</button><b id="monthTitle" style="flex:1;text-align:center"></b><button onclick="moveMonth(1)">›</button></div>
-  <div class="daygrid" id="calendar" style="margin-top:14px"></div>
-  <p class="small" id="selectedLabel">Select a date to add a plan.</p>
-  <input id="eventName" placeholder="What's your plan? Birthday, outing, vacation...">
-  <select id="eventType">
-   <option>Friends & family</option><option>Birthday</option><option>Vacation</option><option>Rest day - no study</option><option>Study plan</option><option>Other</option>
-  </select>
-  <button onclick="addEvent()">＋ Add to my calendar</button>
-  <div id="events" style="margin-top:12px"></div>
- </div>
-
- <div class="section"><h2>🎯 Learning tools</h2></div>
- <div class="grid">
-  <div class="card">🧠<b> AI Tutor</b><p class="small">Plan for your questions and explanations.</p></div>
-  <div class="card">🃏<b> Flashcards</b><p class="small">Revise important topics.</p></div>
-  <div class="card">📄<b> Smart Notes</b><p class="small">Organise your notes.</p></div>
-  <div class="card">🏆<b> Practice Tests</b><p class="small">Prepare for exams.</p></div>
- </div>
- <footer>Made for curious minds ✨ STUDYVERSE AI</footer>
-</main>
-<nav>
- <button onclick="go('welcome')">🏠<br>Home</button>
- <button onclick="go('timetable')">📚<br>Study</button>
- <button onclick="go('calendar')">🗓️<br>Calendar</button>
- <button onclick="go('events')">🎉<br>My plans</button>
-</nav>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✦</div> STUDYVERSE <span style="color:var(--brand)">AI</span></div>
+<nav class="nav" id="sideNav"><button class="active" data-page="home">🏠 <span>Home</span></button><button data-page="study">📚 <span>Study space</span></button><button data-page="exams">🎯 <span>Exam centre</span></button><button data-page="notes">📝 <span>My notes</span></button><button data-page="cards">🗂️ <span>Flashcards</span></button><button data-page="quiz">🧠 <span>Practice quiz</span></button><button data-page="planner">🗓️ <span>My planner</span></button><button data-page="profile">⚙️ <span>Settings</span></button></nav>
+<div class="side-note"><b>🌱 Small steps count</b><p>Learn at your own pace. Rest days are part of a healthy study plan too.</p></div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow">YOUR PERSONAL LEARNING UNIVERSE</div><h1 id="greeting">Good day, learner ✨</h1></div><div class="top-actions"><span class="pill" id="today"></span><button class="btn" id="themeBtn" aria-label="Toggle theme">☾ Theme</button></div></header>
+<section class="page active" id="home"><div class="hero"><div><div class="eyebrow" style="color:#e7e1ff">WELCOME TO YOUR SPACE</div><h2>Big dreams begin<br>with one small step.</h2><p>Your study desk, planner and practice space — all in one place.</p><button class="btn" onclick="showPage('study')">Start learning →</button></div><div class="hero-art">📚✨</div></div>
+<div class="stats"><div class="stat"><small>Study tasks done</small><strong id="statTasks">0</strong></div><div class="stat"><small>Saved notes</small><strong id="statNotes">0</strong></div><div class="stat"><small>Flashcards</small><strong id="statCards">0</strong></div><div class="stat"><small>Quiz best score</small><strong id="statScore">—</strong></div></div>
+<div class="section-head"><h2>Choose your subject</h2><span class="muted">Tap to open study space</span></div><div class="subjects"><button class="subject" onclick="openSubject('Physics')"><span class="emoji">⚛️</span><b>Physics</b><small>Concepts & numericals</small></button><button class="subject" onclick="openSubject('Chemistry')"><span class="emoji">🧪</span><b>Chemistry</b><small>Reactions & practice</small></button><button class="subject" onclick="openSubject('Mathematics')"><span class="emoji">📐</span><b>Mathematics</b><small>Practice step by step</small></button><button class="subject" onclick="openSubject('Biology')"><span class="emoji">🌿</span><b>Biology</b><small>Explore life sciences</small></button><button class="subject" onclick="openSubject('English')"><span class="emoji">📖</span><b>English</b><small>Read & communicate</small></button><button class="subject" onclick="openSubject('Accountancy')"><span class="emoji">📊</span><b>Accountancy</b><small>Understand the numbers</small></button><button class="subject" onclick="openSubject('Economics')"><span class="emoji">📈</span><b>Economics</b><small>Ideas & analysis</small></button><button class="subject" onclick="openSubject('History')"><span class="emoji">🏛️</span><b>Humanities</b><small>People & perspectives</small></button></div>
+<div class="section-head"><h2>Quick tools</h2><span class="muted">Your learning toolkit</span></div><div class="tool-grid"><button class="tool" onclick="showPage('notes')"><span>📝</span><b>Smart notes</b><small>Write and save notes</small></button><button class="tool" onclick="showPage('cards')"><span>🗂️</span><b>Flashcards</b><small>Remember key ideas</small></button><button class="tool" onclick="showPage('quiz')"><span>🧠</span><b>Quick quiz</b><small>Check your learning</small></button><button class="tool" onclick="showPage('exams')"><span>🎯</span><b>Exam prep</b><small>Build a practice plan</small></button><button class="tool" onclick="showPage('planner')"><span>🗓️</span><b>Planner</b><small>Study, rest & life</small></button><button class="tool" onclick="showPage('study')"><span>⏱️</span><b>Focus timer</b><small>25-minute focus session</small></button></div>
+<div class="layout2"><div><div class="section-head"><h2>Today's checklist</h2><button class="tiny" onclick="showPage('study')">Manage</button></div><div class="card"><div class="row" style="justify-content:space-between"><b>Daily progress</b><span id="taskPercent" class="muted">0%</span></div><div class="progress" style="margin:10px 0 7px"><i id="taskBar"></i></div><div id="homeTasks"></div></div></div><div><div class="section-head"><h2>Gentle reminder</h2></div><div class="card" style="background:var(--mint)"><div style="font-size:25px">🌼</div><b>You don't have to do it all today.</b><p class="muted">A little progress, a proper break and a good night's rest make a strong routine.</p></div></div></div></section>
+<section class="page" id="study"><div class="section-head"><h2>📚 Study space</h2><span class="muted">Organise your learning</span></div><div class="layout2"><div class="panel"><h3 id="studySubject">Your study checklist</h3><p class="muted">Add chapters or small study tasks and tick them off as you finish.</p><div class="row"><input id="taskInput" placeholder="e.g. Read Motion in a Straight Line"><button class="btn primary" onclick="addTask()">Add task</button></div><div id="studyTasks" class="list" style="margin-top:15px"></div></div><div class="panel"><h3>⏱️ Focus timer</h3><p class="muted">A gentle 25-minute focus session. Pause or reset whenever you need.</p><div class="timer" id="timer">25:00</div><div class="row"><button class="btn primary" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn" onclick="resetTimer()">Reset</button></div><p class="muted" style="font-size:12px">Tip: take a short break after your focus session.</p></div></div><div class="section-head"><h2>Study methods</h2></div><div class="tool-grid"><div class="tool"><span>🔍</span><b>Understand</b><small>Read a concept and write it in your own words.</small></div><div class="tool"><span>✍️</span><b>Practise</b><small>Solve examples, then check your reasoning.</small></div><div class="tool"><span>🔁</span><b>Revise</b><small>Use your notes and flashcards for recall.</small></div></div></section>
+<section class="page" id="exams"><div class="section-head"><h2>🎯 Exam preparation centre</h2><span class="muted">Plan your next step</span></div><div class="panel"><div class="fields"><div class="field"><label>Choose exam</label><select id="examChoice"><option>CBSE Board</option><option>NEET</option><option>JEE Main</option><option>JEE Advanced</option><option>CUET</option><option>CLAT</option><option>UPSC</option><option>Other</option></select></div><div class="field"><label>Subject / area</label><select id="examSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option><option>English</option><option>Commerce</option><option>Humanities</option><option>General studies</option></select></div><div class="field"><label>Topic</label><input id="examTopic" placeholder="Enter a chapter or topic"></div><div class="field"><label>Practice level</label><select id="examLevel"><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select></div></div><button class="btn primary" style="margin-top:14px" onclick="makePlan()">Create my practice plan</button><div id="examPlan" style="margin-top:15px"></div><div class="notice">This version includes a study planner and sample practice prompts. It does not contain a verified archive of official previous-year papers. Use official exam-board sources for authentic papers and answer keys.</div></div><div class="section-head"><h2>Popular exam pathways</h2></div><div class="subjects"><div class="subject"><span class="emoji">🩺</span><b>NEET</b><small>Medical entrance preparation</small></div><div class="subject"><span class="emoji">⚙️</span><b>JEE</b><small>Engineering entrance preparation</small></div><div class="subject"><span class="emoji">🎓</span><b>CUET</b><small>University entrance preparation</small></div><div class="subject"><span class="emoji">⚖️</span><b>CLAT</b><small>Law entrance preparation</small></div></div></section>
+<section class="page" id="notes"><div class="section-head"><h2>📝 My notes</h2><span class="muted">Saved on this device</span></div><div class="panel"><div class="fields"><div class="field"><label>Note title</label><input id="noteTitle" placeholder="e.g. Laws of Motion"></div><div class="field"><label>Subject</label><select id="noteSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option><option>English</option><option>Other</option></select></div></div><div class="field" style="margin-top:12px"><label>Your note</label><textarea id="noteBody" placeholder="Write your explanation, formula, summary or revision points..."></textarea></div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="saveNote()">Save note</button><button class="btn" onclick="exportNotes()">Export notes</button></div></div><div class="section-head"><h2>Saved notes</h2></div><div id="notesList" class="list"></div></section>
+<section class="page" id="cards"><div class="section-head"><h2>🗂️ Flashcards</h2><span class="muted">Active recall practice</span></div><div class="layout2"><div class="panel"><h3>Create a flashcard</h3><div class="field"><label>Question / front</label><input id="cardFront" placeholder="What is Newton's first law?"></div><div class="field" style="margin-top:10px"><label>Answer / back</label><textarea id="cardBack" placeholder="Write the answer..."></textarea></div><button class="btn primary" style="margin-top:12px" onclick="saveCard()">Add flashcard</button></div><div class="panel"><h3>Revision deck</h3><div class="flashcard" id="flashcard" onclick="flipCard()">Create your first card ✨</div><div class="row" style="margin-top:12px"><button class="btn" onclick="prevCard()">← Previous</button><button class="btn soft" onclick="flipCard()">Flip card</button><button class="btn" onclick="nextCard()">Next →</button></div><p class="muted" id="cardCount" style="text-align:center">0 cards</p></div></div><div class="section-head"><h2>Your cards</h2></div><div id="cardsList" class="list"></div></section>
+<section class="page" id="quiz"><div class="section-head"><h2>🧠 Practice quiz</h2><span class="muted">Sample questions</span></div><div class="panel" id="quizBox"><div class="eyebrow">QUESTION <span id="qNum">1</span> OF 5</div><h3 id="question">Loading question…</h3><div id="answers" class="list"></div><div class="row" style="margin-top:15px"><button class="btn primary" id="nextQuestion" onclick="nextQuestion()" disabled>Next question →</button><span id="feedback" class="muted"></span></div></div><div class="notice">These are sample learning questions, not official exam questions.</div></section>
+<section class="page" id="planner"><div class="section-head"><h2>🗓️ My planner</h2><span class="muted">Make room for study and life</span></div><div class="layout2"><div class="panel"><h3 id="monthLabel">Your calendar</h3><div class="calendar" id="calendar"></div><div class="muted" style="font-size:12px;margin-top:10px">Highlighted dates have a plan saved.</div></div><div class="panel"><h3>Add a plan</h3><div class="field"><label>Date</label><input type="date" id="planDate"></div><div class="field" style="margin-top:10px"><label>Plan</label><input id="planTitle" placeholder="e.g. Study chemistry / Birthday"></div><div class="field" style="margin-top:10px"><label>Type</label><select id="planType"><option>Study</option><option>Rest day</option><option>Friends & family</option><option>Birthday</option><option>Vacation</option><option>Other</option></select></div><button class="btn primary" style="margin-top:12px" onclick="savePlan()">Save plan</button></div></div><div class="section-head"><h2>Upcoming plans</h2></div><div id="plansList" class="list"></div></section>
+<section class="page" id="profile"><div class="section-head"><h2>⚙️ Your learning settings</h2></div><div class="panel"><div class="fields"><div class="field"><label>Your display name</label><input id="profileName" placeholder="Learner"></div><div class="field"><label>Class / level</label><select id="profileClass"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>College</option><option>Other</option></select></div><div class="field"><label>Stream</label><select id="profileStream"><option>Science</option><option>Commerce</option><option>Humanities</option><option>Not applicable</option></select></div><div class="field"><label>Learning goal</label><select id="profileGoal"><option>School studies</option><option>Competitive exams</option><option>Both</option><option>Explore and learn</option></select></div></div><button class="btn primary" style="margin-top:14px" onclick="saveProfile()">Save preferences</button><div class="notice">Your notes, flashcards, plans and preferences are stored locally in this browser on this device. They do not automatically sync to other devices.</div></div><div class="section-head"><h2>About this version</h2></div><div class="panel"><b>STUDYVERSE AI · Starter release</b><p class="muted">A responsive learning workspace with interactive study tools. AI tutoring, account sign-in, cloud storage, uploads, audio narration, and verified question-paper libraries require secure backend services and are not active in this starter release.</p><button class="btn danger" onclick="clearData()">Clear locally saved app data</button></div></section>
+<div class="footer">Made for curious minds · Learn steadily, take breaks, keep growing 🌱</div></main></div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>🏠</span>Home</button><button data-page="study"><span>📚</span>Study</button><button data-page="exams"><span>🎯</span>Exams</button><button data-page="notes"><span>📝</span>Notes</button><button data-page="planner"><span>🗓️</span>Planner</button></nav>
 <script>
-const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-let shown=new Date(),selected=new Date();
-let events={};
-function themeMonth(){
- let m=new Date().getMonth();
- let themes=[
- ["❄️ January • Snowy season","A fresh year, a fresh start!"],
- ["💗 February • Kindness month","Share knowledge and kindness."],
- ["🌸 March • Spring blooms","Let your ideas bloom."],
- ["🌷 April • Fresh beginnings","Grow a little every day."],
- ["🌼 May • Sunny days","Keep learning at your own pace."],
- ["🌈 June • Bright ideas","Make room for curiosity."],
- ["🌧️ July • Monsoon mood","Cosy days, lovely learning."],
- ["🌻 August • Sunshine","Keep your goals shining."],
- ["🍃 September • Green growth","Every little effort matters."],
- ["🎃 October • Autumn magic","Discover something wonderful."],
- ["🧣 November • Cosy season","Warm up with a good book."],
- ["🎄 December • Christmas sparkle","Joy, celebration and learning."]
- ];
- document.getElementById("season").textContent=themes[m][0];
- document.getElementById("quote").textContent=themes[m][1];
-}
-function render(){
- let y=shown.getFullYear(),m=shown.getMonth();
- document.getElementById("monthTitle").textContent=months[m]+" "+y;
- let first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();
- let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<b class="small">${x}</b>`).join("");
- for(let i=0;i<first;i++)html+="<span></span>";
- for(let d=1;d<=total;d++){
-  let key=`${y}-${m}-${d}`,active=selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===d;
-  html+=`<div class="day ${active?'active':''} ${events[key]?'has':''}" onclick="pick(${d})">${d}</div>`;
- }
- document.getElementById("calendar").innerHTML=html;
- document.getElementById("selectedLabel").textContent="Selected: "+selected.toDateString();
- renderEvents();
-}
-function pick(d){selected=new Date(shown.getFullYear(),shown.getMonth(),d);render()}
-function moveMonth(n){shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);render()}
-function addEvent(){
- let name=document.getElementById("eventName").value.trim();
- if(!name){alert("Please enter your plan.");return}
- let key=`${selected.getFullYear()}-${selected.getMonth()}-${selected.getDate()}`;
- events[key]=events[key]||[];
- events[key].push({name,type:document.getElementById("eventType").value});
- document.getElementById("eventName").value="";render();
-}
-function renderEvents(){
- let key=`${selected.getFullYear()}-${selected.getMonth()}-${selected.getDate()}`;
- let list=events[key]||[];
- document.getElementById("events").innerHTML=list.length?list.map((e,i)=>`<div class="task"><span>📌 ${e.name}<br><small>${e.type}</small></span><button onclick="removeEvent('${key}',${i})">Remove</button></div>`).join(""):"<p class='small'>No plans added for this date yet.</p>";
-}
-function removeEvent(k,i){events[k].splice(i,1);render()}
-function changeColour(){
- let colours=[["#f5f2ff","#7657d5","#30264b","#eee8ff"],["#fff2f0","#df765f","#50302b","#ffe3dc"],["#eff9f4","#398b68","#204b3b","#dcf1e5"],["#fff8e8","#b17b24","#59421d","#f8ebc9"],["#eef5ff","#4678bd","#263e61","#dceaff"]];
- let c=colours[Math.floor(Math.random()*colours.length)];
- ["--bg","--primary","--ink","--soft"].forEach((v,i)=>document.documentElement.style.setProperty(v,c[i]));
-}
-function addTask(){
- let name=prompt("What would you like to study?");
- if(!name)return;
- let time=prompt("What time? e.g. 7:00 PM")||"Time not set";
- document.getElementById("timetable").innerHTML+=`<div class="task"><span>📚 ${name.replace(/[<>&"]/g,"")}</span><span>${time.replace(/[<>&"]/g,"")}</span></div>`;
-}
-function setAlarm(){
- let t=document.getElementById("alarm").value;
- document.getElementById("notice").textContent=t?"Reminder selected for "+t+". Keep this page open; this demo does not send background notifications.":"Please choose a time first.";
-}
-function go(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}
-themeMonth();render();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id), get=(k,d)=>{try{return JSON.parse(localStorage.getItem('sv_'+k))??d}catch{return d}}, put=(k,v)=>localStorage.setItem('sv_'+k,JSON.stringify(v));
+let tasks=get('tasks',[{text:'Choose one topic to revise',done:false},{text:'Practise a few questions',done:false},{text:'Take a proper break',done:false}]),notes=get('notes',[]),cards=get('cards',[]),plans=get('plans',[]),profile=get('profile',{name:'',cls:'Class 11',stream:'Science',goal:'Both'}),cardIndex=0,flipped=false,qIndex=0,answered=false,score=0,seconds=1500,timerId=null;
+const quiz=[['Which quantity is the rate of change of velocity?',['Speed','Acceleration','Distance','Force'],1,'Acceleration is the change in velocity per unit time.'],['What is the SI unit of force?',['Joule','Watt','Newton','Pascal'],2,'Force is measured in newtons (N).'],['Which gas do plants absorb during photosynthesis?',['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],1,'Plants use carbon dioxide, water and light to make food.'],['What is 12 × 8?',['84','92','96','108'],2,'12 multiplied by 8 equals 96.'],['Which part of speech names a person, place, thing or idea?',['Verb','Adjective','Noun','Adverb'],2,'A noun names a person, place, thing or idea.']];
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='planner')renderCalendar()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openSubject(s){$('studySubject').textContent=s+' · Study checklist';showPage('study')}
+function renderTasks(){let done=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(done/tasks.length*100):0;$('homeTasks').innerHTML=tasks.slice(0,4).map((t,i)=>'<label class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span>'+esc(t.text)+'</span></label>').join('')||'<div class="empty">No tasks yet.</div>';$('studyTasks').innerHTML=tasks.map((t,i)=>'<div class="item"><label class="task '+(t.done?'done':'')+'" style="border:0;flex:1"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span>'+esc(t.text)+'</span></label><button class="tiny danger" onclick="removeTask('+i+')">Delete</button></div>').join('')||'<div class="empty">Add your first task above.</div>';$('taskPercent').textContent=p+'%';$('taskBar').style.width=p+'%';$('statTasks').textContent=done+'/'+tasks.length;put('tasks',tasks)}
+function addTask(){let v=$('taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});$('taskInput').value='';renderTasks()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
+function removeTask(i){tasks.splice(i,1);renderTasks()}
+function saveNote(){let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body){alert('Please add a title and note.');return}notes.unshift({title,subject:$('noteSubject').value,body,date:new Date().toLocaleDateString()});put('notes',notes);$('noteTitle').value='';$('noteBody').value='';renderNotes()}
+function renderNotes(){$('notesList').innerHTML=notes.map((n,i)=>'<div class="item"><div><b>'+esc(n.title)+'</b><small>'+esc(n.subject)+' · '+esc(n.date)+'</small><div class="muted">'+esc(n.body.slice(0,130))+(n.body.length>130?'…':'')+'</div></div><button class="tiny danger" onclick="deleteNote('+i+')">Delete</button></div>').join('')||'<div class="empty">Your saved notes will appear here.</div>';$('statNotes').textContent=notes.length}
+function deleteNote(i){notes.splice(i,1);put('notes',notes);renderNotes()}
+function exportNotes(){if(!notes.length){alert('No notes to export yet.');return}let blob=new Blob([notes.map(n=>n.title+' ('+n.subject+')\n'+n.body).join('\n\n---\n\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studyverse-notes.txt';a.click();URL.revokeObjectURL(a.href)}
+function saveCard(){let f=$('cardFront').value.trim(),b=$('cardBack').value.trim();if(!f||!b){alert('Add both a question and answer.');return}cards.push({front:f,back:b});put('cards',cards);$('cardFront').value='';$('cardBack').value='';cardIndex=cards.length-1;flipped=false;renderCards()}
+function renderCards(){let c=cards[cardIndex];$('flashcard').textContent=c?(flipped?c.back:c.front):'Create your first card ✨';$('cardCount').textContent=cards.length?('Card '+(cardIndex+1)+' of '+cards.length):'0 cards';$('cardsList').innerHTML=cards.map((c,i)=>'<div class="item"><div><b>'+esc(c.front)+'</b><small>'+esc(c.back.slice(0,90))+'</small></div><button class="tiny danger" onclick="deleteCard('+i+')">Delete</button></div>').join('')||'<div class="empty">No flashcards yet.</div>';$('statCards').textContent=cards.length}
+function flipCard(){if(cards.length){flipped=!flipped;renderCards()}}function nextCard(){if(cards.length){cardIndex=(cardIndex+1)%cards.length;flipped=false;renderCards()}}function prevCard(){if(cards.length){cardIndex=(cardIndex-1+cards.length)%cards.length;flipped=false;renderCards()}}function deleteCard(i){cards.splice(i,1);cardIndex=Math.max(0,Math.min(cardIndex,cards.length-1));put('cards',cards);renderCards()}
+function renderQuiz(){let q=quiz[qIndex];$('qNum').textContent=qIndex+1;$('question').textContent=q[0];$('answers').innerHTML=q[1].map((a,i)=>'<button class="item" style="text-align:left;background:var(--panel)" onclick="answerQuiz('+i+')" id="ans'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('');$('feedback').textContent='';$('nextQuestion').disabled=true;$('nextQuestion').textContent=qIndex===quiz.length-1?'See result':'Next question →';answered=false}
+function answerQuiz(i){if(answered)return;answered=true;let q=quiz[qIndex];document.querySelectorAll('#answers button').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.style.borderColor='#46a978';if(j===i&&i!==q[2])b.style.borderColor='#d56b75'});if(i===q[2]){score++;$('feedback').textContent='Correct! '+q[3]}else $('feedback').textContent='Not quite. '+q[3];$('nextQuestion').disabled=false}
+function nextQuestion(){if(!answered)return;if(qIndex<quiz.length-1){qIndex++;renderQuiz()}else{$('quizBox').innerHTML='<div style="text-align:center;padding:25px"><div style="font-size:48px">🎉</div><h2>You scored '+score+' / '+quiz.length+'</h2><p class="muted">Keep practising at your own pace.</p><button class="btn primary" onclick="restartQuiz()">Try again</button></div>';put('score',score);$('statScore').textContent=score+'/'+quiz.length}}
+function restartQuiz(){qIndex=0;score=0;renderQuiz()}
+function makePlan(){let e=$('examChoice').value,s=$('examSubject').value,t=$('examTopic').value.trim()||'your chosen topic',l=$('examLevel').value;let steps=['Review the key concepts of '+t+'.','Write a short summary of important definitions and formulas.','Solve 5 practice questions on '+t+'.','Check your answers and note topics to revisit.'];$('examPlan').innerHTML='<h3>'+esc(e)+' · '+esc(s)+' · '+esc(l)+'</h3>'+steps.map((x,i)=>'<label class="task"><input type="checkbox"><span>'+esc(x)+'</span></label>').join('')+'<p class="muted" style="font-size:12px">A suggested practice sequence, not an official exam syllabus or paper.</p>'}
+function savePlan(){let date=$('planDate').value,title=$('planTitle').value.trim(),type=$('planType').value;if(!date||!title){alert('Choose a date and enter a plan.');return}plans.push({date,title,type});plans.sort((a,b)=>a.date.localeCompare(b.date));put('plans',plans);$('planTitle').value='';renderCalendar();renderPlans()}
+function renderPlans(){$('plansList').innerHTML=plans.map((p,i)=>'<div class="item"><div><b>'+esc(p.title)+'</b><small>'+esc(p.date)+' · '+esc(p.type)+'</small></div><button class="tiny danger" onclick="deletePlan('+i+')">Delete</button></div>').join('')||'<div class="empty">No plans saved yet. Add a study session, birthday, outing or rest day.</div>'}
+function deletePlan(i){plans.splice(i,1);put('plans',plans);renderCalendar();renderPlans()}
+function renderCalendar(){let now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];$('monthLabel').textContent=now.toLocaleDateString(undefined,{month:'long',year:'numeric'});let html=names.map(n=>'<div class="day head">'+n+'</div>').join('');for(let i=0;i<first;i++)html+='<div></div>';for(let d=1;d<=days;d++){let date=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),marked=plans.some(p=>p.date===date);html+='<div class="day '+(marked?'mark':'')+'">'+d+(marked?' ✦':'')+'</div>'}$('calendar').innerHTML=html;renderPlans()}
+function saveProfile(){profile={name:$('profileName').value.trim(),cls:$('profileClass').value,stream:$('profileStream').value,goal:$('profileGoal').value};put('profile',profile);setGreeting();alert('Preferences saved on this device.')}
+function setGreeting(){let h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('greeting').textContent=(profile.name?g+', '+profile.name:g+', learner')+' ✨'}
+function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;$('timerStart').textContent='Resume'}else{timerId=setInterval(()=>{seconds--;renderTimer();if(seconds<=0){clearInterval(timerId);timerId=null;$('timerStart').textContent='Start';alert('Focus session complete. Take a short break!')}},1000);$('timerStart').textContent='Pause'}}
+function resetTimer(){if(timerId)clearInterval(timerId);timerId=null;seconds=1500;$('timerStart').textContent='Start';renderTimer()}
+function renderTimer(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function clearData(){if(confirm('Clear all notes, flashcards, plans and tasks saved in this browser? This cannot be undone.')){['tasks','notes','cards','plans','profile','score'].forEach(k=>localStorage.removeItem('sv_'+k));location.reload()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('sv_dark',document.body.classList.contains('dark')?'1':'0')};
+if(localStorage.getItem('sv_dark')==='1')document.body.classList.add('dark');
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('planDate').value=new Date().toISOString().slice(0,10);
+$('profileName').value=profile.name||'';$('profileClass').value=profile.cls;$('profileStream').value=profile.stream;$('profileGoal').value=profile.goal;
+setGreeting();renderTasks();renderNotes();renderCards();renderQuiz();renderCalendar();renderTimer();
+</script></body></html>
