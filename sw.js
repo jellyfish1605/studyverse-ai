@@ -1,4 +1,4 @@
-const CACHE_NAME = "studyverse-shell-v1";
+const CACHE_NAME = "studyverse-shell-v2";
 const APP_SHELL = [
   "/studyverse-ai/",
   "/studyverse-ai/index.html",
