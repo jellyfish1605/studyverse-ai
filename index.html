@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7657d5">
+<title>STUDYVERSE AI</title>
+<style>
+:root{--bg:#f5f2ff;--card:#fff;--ink:#30264b;--primary:#7657d5;--soft:#eee8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;transition:.3s}
+header{padding:20px;background:linear-gradient(125deg,#7657d5,#b78be9);color:white;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:800}
+header h1{font-size:25px;margin:24px 0 6px}
+header p{margin:5px 0 18px}
+.banner{background:#ffffff2b;padding:13px;border-radius:15px}
+main{padding:16px;max-width:850px;margin:auto}
+.section{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}
+h2{font-size:19px;margin:0}
+button,select,input{font:inherit}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--primary);color:white;cursor:pointer}
+select,input{border:1px solid #ddd;border-radius:10px;padding:11px;background:white;color:#30264b;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);padding:16px;border-radius:17px;box-shadow:0 3px 14px #39246b0d}
+.subject{font-weight:bold;min-height:100px}
+.subject span{font-size:28px;display:block;margin-bottom:10px}
+.small{font-size:12px;opacity:.7}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.task{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px}
+.task:last-child{border:0}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{padding:10px 2px;border-radius:9px;background:var(--soft);cursor:pointer;font-size:13px}
+.day.active{background:var(--primary);color:white}
+.day.has{outline:2px solid #e6a44c}
+.panel{background:var(--card);padding:15px;border-radius:17px}
+input,select{width:100%;margin:5px 0 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{font-size:13px}
+nav{position:sticky;bottom:0;background:var(--card);display:flex;justify-content:space-around;padding:10px 3px;border-top:1px solid #ddd}
+nav button{background:transparent;color:var(--ink);padding:8px;font-size:12px}
+nav button:focus{background:var(--soft)}
+footer{text-align:center;padding:20px;font-size:12px;opacity:.65}
+#notice{font-size:13px;color:var(--primary);margin-top:8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}header,main{padding-left:max(22px,calc((100% - 850px)/2));padding-right:max(22px,calc((100% - 850px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">✦ STUDYVERSE AI</div><button onclick="changeColour()">🎨 Theme</button></div>
+ <h1 id="welcome">Hello, Learner! 🌟</h1>
+ <p>Your space to learn, plan and shine.</p>
+ <div class="banner"><b id="season">✨ Your learning universe</b><br><span id="quote">Small steps every day create big achievements.</span></div>
+</header>
+<main>
+ <div class="section"><h2>📚 Explore Subjects</h2><span class="small">Your study space</span></div>
+ <div class="grid">
+  <div class="card subject">🔬<span>Physics</span><div class="small">Explore concepts</div></div>
+  <div class="card subject">🧪<span>Chemistry</span><div class="small">Learn and practise</div></div>
+  <div class="card subject">🧬<span>Biology</span><div class="small">Discover life</div></div>
+  <div class="card subject">➗<span>Mathematics</span><div class="small">Build confidence</div></div>
+  <div class="card subject">📖<span>English</span><div class="small">Read and write</div></div>
+  <div class="card subject">🌏<span>Humanities</span><div class="small">Understand the world</div></div>
+  <div class="card subject">📊<span>Commerce</span><div class="small">Business and finance</div></div>
+  <div class="card subject">📝<span>Other subjects</span><div class="small">Your learning journey</div></div>
+ </div>
+
+ <div class="section"><h2>⏰ Today's timetable</h2><button onclick="addTask()">＋ Add</button></div>
+ <div class="panel" id="timetable">
+  <div class="task"><span>📘 Mathematics</span><span>4:00 PM</span></div>
+  <div class="task"><span>🔬 Science revision</span><span>5:00 PM</span></div>
+  <div class="task"><span>📖 Reading time</span><span>6:00 PM</span></div>
+ </div>
+
+ <div class="section"><h2>🔔 Study reminder</h2></div>
+ <div class="panel">
+  <p class="small">Choose a time for a reminder. Keep this page open for the demo alert.</p>
+  <div class="row"><input type="time" id="alarm" style="flex:1"><button onclick="setAlarm()">Set reminder</button></div>
+  <div id="notice"></div>
+ </div>
+
+ <div class="section"><h2>🗓️ My Life Calendar</h2></div>
+ <div class="panel">
+  <div class="row"><button onclick="moveMonth(-1)">‹</button><b id="monthTitle" style="flex:1;text-align:center"></b><button onclick="moveMonth(1)">›</button></div>
+  <div class="daygrid" id="calendar" style="margin-top:14px"></div>
+  <p class="small" id="selectedLabel">Select a date to add a plan.</p>
+  <input id="eventName" placeholder="What's your plan? Birthday, outing, vacation...">
+  <select id="eventType">
+   <option>Friends & family</option><option>Birthday</option><option>Vacation</option><option>Rest day - no study</option><option>Study plan</option><option>Other</option>
+  </select>
+  <button onclick="addEvent()">＋ Add to my calendar</button>
+  <div id="events" style="margin-top:12px"></div>
+ </div>
+
+ <div class="section"><h2>🎯 Learning tools</h2></div>
+ <div class="grid">
+  <div class="card">🧠<b> AI Tutor</b><p class="small">Plan for your questions and explanations.</p></div>
+  <div class="card">🃏<b> Flashcards</b><p class="small">Revise important topics.</p></div>
+  <div class="card">📄<b> Smart Notes</b><p class="small">Organise your notes.</p></div>
+  <div class="card">🏆<b> Practice Tests</b><p class="small">Prepare for exams.</p></div>
+ </div>
+ <footer>Made for curious minds ✨ STUDYVERSE AI</footer>
+</main>
+<nav>
+ <button onclick="go('welcome')">🏠<br>Home</button>
+ <button onclick="go('timetable')">📚<br>Study</button>
+ <button onclick="go('calendar')">🗓️<br>Calendar</button>
+ <button onclick="go('events')">🎉<br>My plans</button>
+</nav>
+<script>
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let shown=new Date(),selected=new Date();
+let events={};
+function themeMonth(){
+ let m=new Date().getMonth();
+ let themes=[
+ ["❄️ January • Snowy season","A fresh year, a fresh start!"],
+ ["💗 February • Kindness month","Share knowledge and kindness."],
+ ["🌸 March • Spring blooms","Let your ideas bloom."],
+ ["🌷 April • Fresh beginnings","Grow a little every day."],
+ ["🌼 May • Sunny days","Keep learning at your own pace."],
+ ["🌈 June • Bright ideas","Make room for curiosity."],
+ ["🌧️ July • Monsoon mood","Cosy days, lovely learning."],
+ ["🌻 August • Sunshine","Keep your goals shining."],
+ ["🍃 September • Green growth","Every little effort matters."],
+ ["🎃 October • Autumn magic","Discover something wonderful."],
+ ["🧣 November • Cosy season","Warm up with a good book."],
+ ["🎄 December • Christmas sparkle","Joy, celebration and learning."]
+ ];
+ document.getElementById("season").textContent=themes[m][0];
+ document.getElementById("quote").textContent=themes[m][1];
+}
+function render(){
+ let y=shown.getFullYear(),m=shown.getMonth();
+ document.getElementById("monthTitle").textContent=months[m]+" "+y;
+ let first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();
+ let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<b class="small">${x}</b>`).join("");
+ for(let i=0;i<first;i++)html+="<span></span>";
+ for(let d=1;d<=total;d++){
+  let key=`${y}-${m}-${d}`,active=selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===d;
+  html+=`<div class="day ${active?'active':''} ${events[key]?'has':''}" onclick="pick(${d})">${d}</div>`;
+ }
+ document.getElementById("calendar").innerHTML=html;
+ document.getElementById("selectedLabel").textContent="Selected: "+selected.toDateString();
+ renderEvents();
+}
+function pick(d){selected=new Date(shown.getFullYear(),shown.getMonth(),d);render()}
+function moveMonth(n){shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);render()}
+function addEvent(){
+ let name=document.getElementById("eventName").value.trim();
+ if(!name){alert("Please enter your plan.");return}
+ let key=`${selected.getFullYear()}-${selected.getMonth()}-${selected.getDate()}`;
+ events[key]=events[key]||[];
+ events[key].push({name,type:document.getElementById("eventType").value});
+ document.getElementById("eventName").value="";render();
+}
+function renderEvents(){
+ let key=`${selected.getFullYear()}-${selected.getMonth()}-${selected.getDate()}`;
+ let list=events[key]||[];
+ document.getElementById("events").innerHTML=list.length?list.map((e,i)=>`<div class="task"><span>📌 ${e.name}<br><small>${e.type}</small></span><button onclick="removeEvent('${key}',${i})">Remove</button></div>`).join(""):"<p class='small'>No plans added for this date yet.</p>";
+}
+function removeEvent(k,i){events[k].splice(i,1);render()}
+function changeColour(){
+ let colours=[["#f5f2ff","#7657d5","#30264b","#eee8ff"],["#fff2f0","#df765f","#50302b","#ffe3dc"],["#eff9f4","#398b68","#204b3b","#dcf1e5"],["#fff8e8","#b17b24","#59421d","#f8ebc9"],["#eef5ff","#4678bd","#263e61","#dceaff"]];
+ let c=colours[Math.floor(Math.random()*colours.length)];
+ ["--bg","--primary","--ink","--soft"].forEach((v,i)=>document.documentElement.style.setProperty(v,c[i]));
+}
+function addTask(){
+ let name=prompt("What would you like to study?");
+ if(!name)return;
+ let time=prompt("What time? e.g. 7:00 PM")||"Time not set";
+ document.getElementById("timetable").innerHTML+=`<div class="task"><span>📚 ${name.replace(/[<>&"]/g,"")}</span><span>${time.replace(/[<>&"]/g,"")}</span></div>`;
+}
+function setAlarm(){
+ let t=document.getElementById("alarm").value;
+ document.getElementById("notice").textContent=t?"Reminder selected for "+t+". Keep this page open; this demo does not send background notifications.":"Please choose a time first.";
+}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}
+themeMonth();render();
+</script>
+</body>
+</html>
