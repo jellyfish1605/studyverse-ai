@@ -9,7 +9,13 @@
 body.dark{--bg:#171725;--panel:#222235;--ink:#f3f1ff;--muted:#aaa8c2;--line:#38374f;--soft:#373052;--mint:#203a31;--peach:#3b2c27;--blue:#25354a;--shadow:0 12px 35px #0002}body.dark .hero{filter:saturate(.9)}body.dark .side-note{background:#302b48;color:#d4ccff}body.dark .day{background:#302f45}
 @media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:20px 16px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{background:transparent;color:var(--muted);font-size:11px;display:grid;justify-items:center;gap:2px}.mobile-nav button.active{color:var(--brand);font-weight:800}.mobile-nav span{font-size:19px}.layout2{grid-template-columns:1fr}}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:21px}.hero-art{font-size:55px;padding:0}.fields{grid-template-columns:1fr}.top-actions .pill{display:none}.top h1{font-size:24px}}
-</style></head>
+</style><link rel="manifest" href="/studyverse-ai/manifest.webmanifest">
+<link rel="icon" href="/studyverse-ai/icons/app-icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STUDYVERSE">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
 <body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✦</div> STUDYVERSE <span style="color:var(--brand)">AI</span></div>
 <nav class="nav" id="sideNav"><button class="active" data-page="home">🏠 <span>Home</span></button><button data-page="study">📚 <span>Study space</span></button><button data-page="exams">🎯 <span>Exam centre</span></button><button data-page="notes">📝 <span>My notes</span></button><button data-page="cards">🗂️ <span>Flashcards</span></button><button data-page="quiz">🧠 <span>Practice quiz</span></button><button data-page="planner">🗓️ <span>My planner</span></button><button data-page="profile">⚙️ <span>Settings</span></button></nav>
@@ -68,4 +74,11 @@ if(localStorage.getItem('sv_dark')==='1')document.body.classList.add('dark');
 $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('planDate').value=new Date().toISOString().slice(0,10);
 $('profileName').value=profile.name||'';$('profileClass').value=profile.cls;$('profileStream').value=profile.stream;$('profileGoal').value=profile.goal;
 setGreeting();renderTasks();renderNotes();renderCards();renderQuiz();renderCalendar();renderTimer();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/studyverse-ai/sw.js", {scope:"/studyverse-ai/"}).catch(error => console.warn("Offline setup unavailable:", error));
+  });
+}
 </script></body></html>
