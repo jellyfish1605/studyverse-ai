@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101d">
+<title>KATHA STUDIO AI — Free Storytelling Studio</title>
+<style>
+:root{--bg:#0d0c16;--panel:#171625;--panel2:#201e32;--ink:#f5f3ff;--muted:#aaa6c2;--line:#343149;--purple:#9a82ff;--pink:#ff8eb6;--mint:#8de3c1;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#38275d 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700;background:linear-gradient(120deg,var(--purple),#c18bff);color:#171326}button.secondary{background:#29263d;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}header{position:sticky;top:0;z-index:5;background:#100f1beF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:900;letter-spacing:.06em}.brand span{color:var(--pink)}.tag{font-size:11px;color:var(--mint);border:1px solid #437e6b;padding:4px 8px;border-radius:99px;margin-left:8px}.wrap{max-width:1180px;margin:auto;padding:24px 18px 70px}.hero{padding:30px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:10px 0 14px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:620px}.heroart{min-height:210px;border-radius:24px;background:linear-gradient(145deg,#34224c,#141324 65%);border:1px solid #57436d;display:grid;place-items:center;overflow:hidden;position:relative}.heroart:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#a37aff30;filter:blur(24px);right:15%;top:8%}.moon{font-size:90px;filter:drop-shadow(0 0 28px #a98aff88);z-index:1}.heroart small{position:absolute;bottom:18px;color:#d8c9ff;letter-spacing:.2em;font-size:10px}.layout{display:grid;grid-template-columns: minmax(0,1fr) 330px;gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#1b1a2b,#151421);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c9c4dc;font-weight:750}.field input,.field textarea,.field select{width:100%;background:#100f1c;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px;margin:3px 3px 3px 0}.scene{display:grid;grid-template-columns:90px 1fr;gap:13px;padding:13px 0;border-top:1px solid var(--line)}.scene:first-of-type{border-top:0}.thumb{width:90px;height:130px;background:linear-gradient(160deg,#3a3151,#12111b);border-radius:11px;display:grid;place-items:center;overflow:hidden;color:#b9acd9;font-size:25px}.thumb img{width:100%;height:100%;object-fit:cover}.scene h3{font-size:14px;margin:0 0 5px}.scene p{font-size:12px;color:var(--muted);margin:4px 0}.scene textarea{width:100%;min-height:58px;background:#100f1c;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:8px;font-size:12px}.scene input{font-size:11px;max-width:100%;color:var(--muted)}.scene .sceneActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.scene .sceneActions button{font-size:11px;padding:7px 9px}.progress{height:7px;background:#302d42;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0%}.notice{font-size:12px;color:#d7d1e9;background:#252239;border:1px solid #403957;padding:11px;border-radius:12px}.status{font-size:12px;color:var(--mint);min-height:20px;margin-top:8px}.preview{width:100%;aspect-ratio:9/16;max-height:470px;background:#090811;border-radius:16px;display:block;border:1px solid var(--line)}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}.right{position:sticky;top:82px}.foot{color:#85809c;font-size:11px;text-align:center;margin-top:22px}.hidden{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.heroart{min-height:130px}.layout{grid-template-columns:1fr}.right{position:static}.two{grid-template-columns:1fr}.wrap{padding-top:12px}header{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">KATHA <span>STUDIO</span> AI <span class="tag">FREE CREATOR</span></div><a href="https://github.com/jellyfish1605/studyverse-ai" style="color:#c9baff;font-size:12px;text-decoration:none">Open project ↗</a></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Your independent storytelling workspace</div><h1>Turn a mystery<br>into a movie.</h1><p>Plan a cinematic 90-second story, build nine connected scenes, add your own images and audio, then render a vertical video right in your browser.</p><span class="pill">9:16 vertical</span><span class="pill">90 seconds · 9 scenes</span><span class="pill">Your files stay on your device</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
+<div class="layout"><div>
+<section class="panel"><h2>01 · Story room</h2><p class="sub">Start with a simple idea. The studio creates an editable original story outline and scene prompts.</p>
+<div class="field"><label>VIDEO TITLE</label><input id="title" value="The Last Light in Hollow Creek" maxlength="90"></div>
+<div class="field"><label>YOUR STORY IDEA</label><textarea id="idea">A young photographer arrives in a quiet mountain village to document an abandoned railway station. Every night, one lamp switches on inside the locked station. The villagers insist the power was disconnected years ago.</textarea></div>
+<div class="two"><div class="field"><label>MOOD</label><select id="mood"><option>Atmospheric mystery</option><option>Supernatural suspense</option><option>Small-town mystery</option><option>Psychological thriller</option><option>Folklore-inspired mystery</option></select></div><div class="field"><label>VISUAL STYLE</label><select id="visual"><option>Realistic cinematic mystery</option><option>Moody neo-noir</option><option>Photorealistic rural thriller</option><option>Dreamlike supernatural cinema</option></select></div></div>
+<div class="actions"><button id="generate">Build my 90-second story</button><button class="secondary" id="save">Save project</button><button class="secondary" id="load">Load saved project</button></div><div class="status" id="storyStatus" aria-live="polite"></div></section>
+<section class="panel"><h2>02 · Nine-scene storyboard</h2><p class="sub">Each scene is 10 seconds. Edit the narration and visual prompt, then add one image for each scene.</p><div id="scenes"><p class="muted">Build your story to create the storyboard.</p></div></section>
+<section class="panel"><h2>03 · Audio & subtitles</h2><p class="sub">Upload audio you own or have permission to use. Keep background music subtle under the narration.</p>
+<div class="field"><label>VOICEOVER / NARRATION AUDIO (OPTIONAL)</label><input type="file" id="voice" accept="audio/*"></div>
+<div class="field"><label>BACKGROUND MUSIC (OPTIONAL — USE LICENSED OR ORIGINAL AUDIO)</label><input type="file" id="music" accept="audio/*"></div>
+<div class="notice">The video renderer mixes your selected audio tracks in your browser. This studio does not generate voices or music automatically. Check the music licence before publishing.</div></section>
+<section class="panel"><h2>04 · Render your vertical video</h2><p class="sub">The renderer uses your nine scene images, on-screen English subtitles and optional audio. For best results, use portrait images and keep this tab open while rendering.</p>
+<div class="actions"><button id="render">Render 90-second video</button><button class="secondary" id="stop" disabled>Stop render</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="renderStatus" aria-live="polite">Ready when all scenes have images.</div><video id="result" controls playsinline class="preview hidden"></video><div class="actions"><a id="download" class="hidden" style="color:#d5c8ff" download="katha-studio-mystery.webm">Download rendered video</a></div><p class="small">Export format: WebM where supported by your browser. Some publishing workflows may require MP4 conversion. Rendering happens on your device and may take time.</p></section>
+</div>
+<aside class="right"><section class="panel"><h2>Live frame preview</h2><p class="sub">A simple preview of your first scene and subtitle.</p><canvas id="previewCanvas" class="preview" width="540" height="960"></canvas><div class="small" id="previewLabel">Scene 1 · 00:00–00:10</div></section><section class="panel"><h2>Creator checklist</h2><p class="small">A strong story needs more than visuals.</p><div id="checklist"><p class="muted small">□ A clear opening hook<br>□ A new clue in each scene<br>□ Understandable narration<br>□ Original ending twist<br>□ Licensed sound and images</p></div></section><section class="panel"><h2>Free workflow</h2><p class="small">1. Write story here.<br>2. Create images using a tool you already have access to, or use your own photos.<br>3. Upload nine images.<br>4. Add your narration and licensed music.<br>5. Render and review before publishing.</p><p class="small">No AI image/video generation API is connected yet. The prompts help you create assets elsewhere; this page handles story planning and browser-based assembly.</p></section></aside></div>
+<p class="foot">KATHA STUDIO AI · Independent creator tool · Your uploaded files are processed locally in this browser.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var scenes=[],images=[],voiceURL="",musicURL="",stopFlag=false,rendering=false;
+var $=function(id){return document.getElementById(id)};
+var storyTemplates=[
+{t:"The village rule",v:"Wide cinematic establishing shot of a remote mountain village at blue hour, wet cobblestone lane, distant abandoned railway station, one warm lamp glowing through mist, realistic film still, subtle film grain, vertical 9:16, no text, no watermark.",d:"Everyone in Hollow Creek followed one rule: never visit the old station after sunset.",s:"In Hollow Creek, nobody went near the old station after sunset."},
+{t:"The impossible light",v:"Medium shot of a young adult photographer standing beneath an old streetlamp, looking toward a distant railway station where a single amber light has appeared, light rain, realistic cinematic mystery, vertical 9:16, no text.",d:"But at 11:47, a light appeared behind the station's locked windows.",s:"At 11:47, a light appeared behind its locked windows."},
+{t:"A warning",v:"Interior of a modest village tea shop, elderly shopkeeper looking concerned across a wooden counter, young adult photographer listening, rainy window, warm practical lighting, cinematic close-up, realistic, vertical 9:16.",d:"The shopkeeper lowered his voice. 'If you see that light, don't answer when it calls your name.'",s:"The shopkeeper whispered, 'If it calls your name, don't answer.'"},
+{t:"The photograph",v:"Close-up of a camera screen showing a distant abandoned railway platform and glowing lamp, raindrops on camera body, shallow depth of field, suspenseful cinematic lighting, realistic, vertical 9:16.",d:"The photographer took one picture. On the screen, someone stood beneath the lamp.",s:"One photograph revealed a figure beneath the lamp."},
+{t:"No one there",v:"Over-the-shoulder view of the young adult photographer entering an empty abandoned railway platform, flashlight beam across benches, mist drifting through broken windows, no visible people, cinematic suspense, vertical 9:16.",d:"When the photographer looked up, the platform was empty.",s:"But when the photographer looked up, nobody was there."},
+{t:"The old timetable",v:"Close-up of a dusty railway timetable on a station wall, one date circled in faded red pencil, flashlight illumination, textured peeling paint, cinematic macro detail, realistic mystery, vertical 9:16.",d:"A timetable showed a train arriving on a date twenty years in the past.",s:"The timetable listed a train that had vanished twenty years ago."},
+{t:"The second message",v:"A silent station clock reflected in a puddle, its hands moving toward midnight, distant amber lamp flickering, atmospheric fog, cinematic low-angle composition, photorealistic, vertical 9:16.",d:"Then the station speaker crackled, although its wires had been cut.",s:"Then the disconnected speaker crackled to life."},
+{t:"The name",v:"Tight cinematic close-up of a young adult photographer frozen in surprise, camera lowered, faint station light reflected in their eyes, dark empty platform behind, restrained suspense, realistic film still, vertical 9:16.",d:"A calm voice read the photographer's full name, letter by letter.",s:"The voice read the photographer's full name."},
+{t:"The final frame",v:"Final cinematic wide shot of the abandoned station at dawn, platform empty, a single old photograph lying on a bench, the photograph shows the station with the photographer standing in the distance, mysterious amber light, realistic film still, vertical 9:16.",d:"At sunrise, the station was dark. But the photograph now showed someone standing behind the photographer.",s:"At sunrise, the light was gone. The photograph had one new figure."}
+];
+function makeScenes(){
+var idea=$("idea").value.trim()||"A mysterious event in a quiet town.";
+var title=$("title").value.trim()||"Untitled Mystery";
+scenes=storyTemplates.map(function(x,i){return {title:x.t,visual:x.v,narration:x.d,subtitle:x.s,image:null,duration:10}});
+scenes[0].narration="Tonight's story: "+title+". "+scenes[0].narration;
+scenes[0].visual += " Story premise: "+idea;
+images=new Array(9).fill(null);renderScenes();drawPreview(0);
+$("storyStatus").textContent="Created 9 connected scene cards. Edit the prompts and narration to match your own story.";
+}
+function renderScenes(){
+var root=$("scenes");root.innerHTML="";
+scenes.forEach(function(sc,i){
+var wrap=document.createElement("div");wrap.className="scene";
+var thumb=document.createElement("div");thumb.className="thumb";
+if(images[i]){var im=document.createElement("img");im.src=images[i];thumb.appendChild(im)}else{thumb.textContent=String(i+1).padStart(2,"0")}
+var body=document.createElement("div");
+var h=document.createElement("h3");h.textContent="Scene "+(i+1)+" · "+sc.title;
+var time=document.createElement("p");time.textContent="00:"+String(i*10).padStart(2,"0")+" – 00:"+String((i+1)*10).padStart(2,"0")+" · 10 seconds";
+var vis=document.createElement("textarea");vis.value=sc.visual;vis.setAttribute("aria-label","Scene "+(i+1)+" visual prompt");vis.addEventListener("input",function(){sc.visual=vis.value});
+var nar=document.createElement("textarea");nar.value=sc.narration;nar.setAttribute("aria-label","Scene "+(i+1)+" narration");nar.addEventListener("input",function(){sc.narration=nar.value;sc.subtitle=sc.narration});
+var file=document.createElement("input");file.type="file";file.accept="image/*";file.setAttribute("aria-label","Upload image for scene "+(i+1));file.addEventListener("change",function(){var f=file.files&&file.files[0];if(!f)return;if(images[i])URL.revokeObjectURL(images[i]);images[i]=URL.createObjectURL(f);sc.image=f;renderScenes();drawPreview(i)});
+var actions=document.createElement("div");actions.className="sceneActions";
+var prompt=document.createElement("button");prompt.className="secondary";prompt.textContent="Copy image prompt";prompt.addEventListener("click",function(){copyText(sc.visual)});
+var narr=document.createElement("button");narr.className="secondary";narr.textContent="Copy narration";narr.addEventListener("click",function(){copyText(sc.narration)});
+actions.appendChild(prompt);actions.appendChild(narr);
+body.appendChild(h);body.appendChild(time);body.appendChild(document.createTextNode("VISUAL PROMPT"));body.appendChild(vis);body.appendChild(document.createTextNode("ENGLISH NARRATION / SUBTITLE"));body.appendChild(nar);body.appendChild(file);body.appendChild(actions);
+wrap.appendChild(thumb);wrap.appendChild(body);root.appendChild(wrap);
+});
+$("checklist").innerHTML="<p class='small'>✓ Nine-scene structure created<br>□ Upload images for all scenes<br>□ Review the story for originality<br>□ Add narration or record voiceover<br>□ Use music you have permission to publish</p>";
+}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("storyStatus").textContent="Copied to clipboard."}).catch(function(){prompt("Copy this text",t)})}else{prompt("Copy this text",t)}}
+function drawPreview(index){
+var c=$("previewCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#11101c";ctx.fillRect(0,0,c.width,c.height);
+var img=new Image();img.onload=function(){cover(ctx,img,c.width,c.height);finish()};img.onerror=finish;
+function finish(){var g=ctx.createLinearGradient(0,450,0,960);g.addColorStop(0,"#00000000");g.addColorStop(1,"#080711ee");ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.font="bold 34px system-ui";wrapText(ctx,(scenes[index]&&scenes[index].subtitle)||"Your subtitle appears here",270,760,440,46);ctx.font="20px system-ui";ctx.fillStyle="#d9caff";ctx.fillText("KATHA STUDIO AI",270,900);$("previewLabel").textContent="Scene "+(index+1)+" · "+(index*10)+"–"+((index+1)*10)+" seconds"}
+if(images[index]){img.src=images[index]}else{finish()}
+}
+function cover(ctx,img,w,h){var scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h)}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){var words=text.split(/\s+/),line="",lines=[];words.forEach(function(word){var test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);lines.slice(0,4).forEach(function(l,i){ctx.fillText(l,x,y+i*lineHeight)})}
+$("generate").addEventListener("click",makeScenes);
+$("save").addEventListener("click",function(){var data={title:$("title").value,idea:$("idea").value,mood:$("mood").value,visual:$("visual").value,scenes:scenes.map(function(s){return {title:s.title,visual:s.visual,narration:s.narration,subtitle:s.subtitle,duration:s.duration}})};try{localStorage.setItem("kathaStudioProject",JSON.stringify(data));$("storyStatus").textContent="Project saved on this device. Uploaded images and audio are not included."}catch(e){$("storyStatus").textContent="Could not save this project in browser storage."}});
+$("load").addEventListener("click",function(){try{var d=JSON.parse(localStorage.getItem("kathaStudioProject")||"null");if(!d){$("storyStatus").textContent="No saved project found on this device.";return}$("title").value=d.title;$("idea").value=d.idea;$("mood").value=d.mood;$("visual").value=d.visual;scenes=d.scenes||[];images=new Array(scenes.length).fill(null);renderScenes();drawPreview(0);$("storyStatus").textContent="Saved project loaded. Please re-upload scene images and audio."}catch(e){$("storyStatus").textContent="Could not load saved project."}});
+$("voice").addEventListener("change",function(){if(voiceURL)URL.revokeObjectURL(voiceURL);voiceURL=this.files[0]?URL.createObjectURL(this.files[0]):""});
+$("music").addEventListener("change",function(){if(musicURL)URL.revokeObjectURL(musicURL);musicURL=this.files[0]?URL.createObjectURL(this.files[0]):""});
+function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
+async function renderVideo(){
+if(rendering)return;if(!scenes.length){$("renderStatus").textContent="Build your storyboard first.";return}
+var missing=images.filter(Boolean).length;if(missing!==9){$("renderStatus").textContent="Please upload an image for each of the 9 scenes. Uploaded: "+missing+"/9.";return}
+if(!window.MediaRecorder||!$("previewCanvas").captureStream){$("renderStatus").textContent="This browser does not support in-browser video rendering. Try an updated Chrome browser.";return}
+rendering=true;stopFlag=false;$("render").disabled=true;$("stop").disabled=false;$("download").classList.add("hidden");$("result").classList.add("hidden");
+var canvas=document.createElement("canvas");canvas.width=540;canvas.height=960;var ctx=canvas.getContext("2d");
+var stream=canvas.captureStream(24),audioCtx=null,voiceEl=null,musicEl=null,recorder=null,chunks=[];
+try{
+if(voiceURL||musicURL){audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();var dest=audioCtx.createMediaStreamDestination();stream.addTrack(dest.stream.getAudioTracks()[0]);
+if(voiceURL){voiceEl=new Audio(voiceURL);voiceEl.crossOrigin="anonymous";voiceEl.volume=1;var vs=audioCtx.createMediaElementSource(voiceEl);vs.connect(dest);vs.connect(audioCtx.destination)}
+if(musicURL){musicEl=new Audio(musicURL);musicEl.loop=true;musicEl.volume=.22;var ms=audioCtx.createMediaElementSource(musicEl);var gain=audioCtx.createGain();gain.gain.value=.22;ms.connect(gain);gain.connect(dest);gain.connect(audioCtx.destination)}
+}
+var mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+var stopped=new Promise(function(resolve){recorder.onstop=resolve});
+recorder.start(1000);if(voiceEl){await voiceEl.play()}if(musicEl){await musicEl.play()}
+var loaded=[];
+for(var i=0;i<9;i++){var im=new Image();im.src=images[i];await new Promise(function(resolve,reject){im.onload=resolve;im.onerror=reject});loaded.push(im)}
+for(var s=0;s<9;s++){
+var start=Date.now(),duration=10000;
+while(Date.now()-start<duration&&!stopFlag){
+var elapsed=Date.now()-start,fade=Math.min(1,elapsed/700);
+ctx.fillStyle="#090812";ctx.fillRect(0,0,540,960);ctx.save();ctx.globalAlpha=fade;cover(ctx,loaded[s],540,960);ctx.restore();
+var shade=ctx.createLinearGradient(0,500,0,960);shade.addColorStop(0,"#07061100");shade.addColorStop(1,"#070611f2");ctx.fillStyle=shade;ctx.fillRect(0,0,540,960);
+ctx.textAlign="center";ctx.fillStyle="#e6d9ff";ctx.font="bold 15px system-ui";ctx.fillText("KATHA STUDIO AI",270,70);
+ctx.fillStyle="#fff";ctx.font="bold 29px system-ui";wrapText(ctx,scenes[s].subtitle||scenes[s].narration,270,760,450,39);
+ctx.font="16px system-ui";ctx.fillStyle="#e4dff4";ctx.fillText("SCENE "+(s+1)+" / 9",270,910);
+var pct=Math.min(100,((s*10000+elapsed)/90000)*100);$("bar").style.width=pct+"%";$("renderStatus").textContent="Rendering scene "+(s+1)+" of 9 · "+Math.floor(pct)+"%";
+await wait(90);
+}
+if(stopFlag)break;
+}
+if(recorder.state!=="inactive")recorder.stop();await stopped;
+var blob=new Blob(chunks,{type:mime});var url=URL.createObjectURL(blob);$("result").src=url;$("result").classList.remove("hidden");$("download").href=url;$("download").classList.remove("hidden");$("renderStatus").textContent=stopFlag?"Render stopped. Partial preview is available.":"Finished! Your browser rendered a WebM video. Play it back before publishing.";$("bar").style.width=stopFlag?"0%":"100%";
+}catch(err){if(recorder&&recorder.state!=="inactive")recorder.stop();$("renderStatus").textContent="Render could not finish: "+(err&&err.message?err.message:"browser error")+". Try fewer/lighter images or another updated browser."}
+finally{if(voiceEl)voiceEl.pause();if(musicEl)musicEl.pause();if(audioCtx)audioCtx.close();stream.getTracks().forEach(function(t){t.stop()});rendering=false;$("render").disabled=false;$("stop").disabled=true}
+}
+$("render").addEventListener("click",renderVideo);$("stop").addEventListener("click",function(){stopFlag=true;$("renderStatus").textContent="Stopping after the current frame…"});
+$("title").addEventListener("input",function(){if(scenes.length)drawPreview(0)});
+makeScenes();
+})();
+</script>
+</body>
+</html>
