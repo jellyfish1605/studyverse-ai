@@ -40,12 +40,75 @@ header{padding:14px max(18px,calc((100vw - 1120px)/2))}
 .promptLabel{display:block;font-size:13px;font-weight:850;letter-spacing:.04em;margin:13px 0 6px;color:#cfc5f4}
 .promptNote{font-size:12px;color:#aaa6c2;margin:4px 0 10px}
 @media(max-width:850px){.right{grid-template-columns:1fr}.wrap{padding-left:13px;padding-right:13px}.panel{padding:17px}}
+/* KATHA STUDIO — fresh editorial creator-desk redesign */
+:root{--bg:#f3f0e8;--panel:#fffdf7;--panel2:#e8f0e8;--ink:#182c27;--muted:#64746d;--line:#d8dfd5;--purple:#146b55;--pink:#f0784b;--mint:#c9e7d8;--shadow:0 16px 40px #1a392015}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fffdf7ed;border-bottom:1px solid #d8dfd5;box-shadow:0 4px 18px #203b2b0b}
+.brand{font-size:19px;letter-spacing:-.045em;color:#173d32}
+.brand span{color:#e66e43}
+.tag{color:#17664f;border-color:#b8d7c7;background:#eaf4ed;font-weight:800;letter-spacing:.08em}
+.wrap{max-width:1240px;padding-top:26px}
+.hero{grid-template-columns:1.2fr .8fr;gap:30px;padding:24px 0 28px}
+.eyebrow{color:#167457;letter-spacing:.2em}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.065em;line-height:.98;color:#163b30}
+.hero p{color:#62736b;font-size:16px;max-width:580px}
+.heroart{display:grid;min-height:245px;border:1px solid #b9d3c3;border-radius:28px;background:linear-gradient(135deg,#d8eadc,#f8dfc9 55%,#f5eee0);box-shadow:0 18px 40px #224b3315}
+.heroart:before{background:#e9784b25;filter:blur(32px)}
+.moon{font-size:100px;color:#17674f;filter:drop-shadow(0 10px 12px #17674f25)}
+.heroart small{color:#315e4c;font-weight:900;letter-spacing:.25em}
+.layout{grid-template-columns:1fr}
+.right{display:none}
+.panel{background:var(--panel);border:1px solid #dce2d8;border-radius:22px;box-shadow:var(--shadow);padding:24px}
+.panel h2{color:#173d32;font-size:21px;letter-spacing:-.025em}
+.sub{color:#718078}
+.field label,.scene label{color:#3c5c4c}
+.field input,.field textarea,.field select,.scene textarea{background:#f8f8f1;color:#20352d;border-color:#d4ded3;border-radius:13px}
+.field input:focus,.field textarea:focus,.field select:focus,.scene textarea:focus{border-color:#238365;box-shadow:0 0 0 3px #23836518}
+button{background:linear-gradient(120deg,#176b53,#27916c);color:white;border-radius:13px;box-shadow:0 6px 14px #176b5320}
+button.secondary{background:#edf3ed;color:#245641;border:1px solid #cbd9cd;box-shadow:none}
+button.secondary:hover{background:#e0eee3}
+#generate{background:linear-gradient(110deg,#176b53,#2b9870);min-height:58px}
+.stepNum{background:#e8754b;color:white;box-shadow:0 5px 12px #e8754b30}
+.pill{background:#edf4ec;color:#426c58;border-color:#d2e1d3}
+.notice{background:#fff3e9;border-color:#f2d4bd;color:#75503d}
+.status{color:#187456}
+.progress{background:#e5eae1}
+.progress span{background:linear-gradient(90deg,#176b53,#f0784b)}
+.scene{border-color:#e2e6dc;grid-template-columns:120px 1fr;gap:16px}
+.thumb{width:120px;height:150px;background:linear-gradient(145deg,#d8eadc,#f7d9c4);color:#24634d;border-radius:15px}
+.scene h3{color:#244a39}
+.scene textarea{font-size:13px}
+.scene input[type=file]{background:#f8f8f1;border:1px dashed #9bb8a4;border-radius:12px;color:#50675a;padding:10px}
+.uploadBox{background:#f4f7ef;border:1px dashed #a8c4ad;border-radius:15px}
+.promptLabel{color:#176b53}
+.preview{border-color:#cbd8ce;box-shadow:0 12px 28px #1c3c2b15}
+.small,.foot{color:#78867e}
+a{color:#176b53!important}
+#render{background:linear-gradient(110deg,#e8754b,#f39a65);color:#fff}
+@media(min-width:900px){
+ .layout>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+ .layout>div:first-child>section:first-child{grid-column:1/-1}
+ .layout>div:first-child>section:nth-child(2),.layout>div:first-child>section:nth-child(3){height:100%}
+ .scene{grid-template-columns:1fr;gap:12px}
+ .thumb{width:100%;height:165px}
+}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr}
+ .heroart{display:grid;min-height:145px}
+ .layout>div:first-child{display:block}
+ .scene{grid-template-columns:1fr}
+ .thumb{width:100%;height:155px}
+ .panel{padding:18px}
+ .wrap{padding-left:14px;padding-right:14px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="brand">KATHA <span>STUDIO</span> AI <span class="tag">FREE CREATOR</span></div><a href="https://github.com/jellyfish1605/studyverse-ai" style="color:#c9baff;font-size:12px;text-decoration:none">Open project ↗</a></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">ONE PROMPT · ONE SIMPLE WORKFLOW</div><h1>Create your story<br>in 3 simple steps.</h1><p>Write your idea, add pictures from your Gallery, then create your video. Everything is arranged in one easy workflow.</p><span class="pill">Step 1 · Write</span><span class="pill">Step 2 · Add pictures</span><span class="pill">Step 3 · Create video</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
+<section class="hero"><div><div class="eyebrow">THE CREATOR DESK · STORY TO SCREEN</div><h1>Your story.<br>Your visual world.</h1><p>A fresh creator desk for shaping scenes, adding your own images, and assembling a cinematic vertical video.</p><span class="pill">Step 1 · Write</span><span class="pill">Step 2 · Add pictures</span><span class="pill">Step 3 · Create video</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
 <div class="layout"><div>
 <section class="panel"><div class="stepTitle"><span class="stepNum">1</span><h2>WRITE YOUR STORY</h2></div><p class="sub">Write just a few lines about what you want. The studio will prepare scene prompts for you.
 <div class="field"><label>VIDEO TITLE (OPTIONAL)</label><input id="title" value="The Last Light in Hollow Creek" maxlength="90"></div>
@@ -148,11 +211,11 @@ var start=Date.now(),duration=10000;
 while(Date.now()-start<duration&&!stopFlag){
 var elapsed=Date.now()-start,fade=Math.min(1,elapsed/700);
 ctx.fillStyle="#090812";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.save();ctx.globalAlpha=fade;cover(ctx,loaded[s],canvas.width,canvas.height);ctx.restore();
-var shade=ctx.createLinearGradient(0,500,0,960);shade.addColorStop(0,"#07061100");shade.addColorStop(1,"#070611f2");ctx.fillStyle=shade;ctx.fillRect(0,0,540,960);
+var shade=ctx.createLinearGradient(0,500,0,960);shade.addColorStop(0,"#07061100");shade.addColorStop(1,"#070611f2");ctx.fillStyle=shade;ctx.fillRect(0,0,canvas.width,canvas.height);
 ctx.textAlign="center";ctx.fillStyle="#e6d9ff";ctx.font="bold "+Math.round(canvas.width*.028)+"px system-ui";ctx.fillText("KATHA STUDIO AI",canvas.width/2,Math.round(canvas.height*.073));
 ctx.fillStyle="#fff";ctx.font="bold "+Math.round(canvas.width*.054)+"px system-ui";wrapText(ctx,scenes[s].subtitle||scenes[s].narration,canvas.width/2,Math.round(canvas.height*.79),canvas.width*.83,Math.round(canvas.width*.072));
 ctx.font=Math.round(canvas.width*.03)+"px system-ui";ctx.fillStyle="#e4dff4";ctx.fillText("SCENE "+(s+1)+" / "+scenes.length,canvas.width/2,canvas.height-50);
-var pct=Math.min(100,((s*10000+elapsed)/totalMs)*100);$("bar").style.width=pct+"%";$("renderStatus").textContent="Rendering scene "+(s+1)+" of 9 · "+Math.floor(pct)+"%";
+var pct=Math.min(100,((s*10000+elapsed)/totalMs)*100);$("bar").style.width=pct+"%";$("renderStatus").textContent="Rendering scene "+(s+1)+" of "+scenes.length+" · "+Math.floor(pct)+"%";
 await wait(90);
 }
 if(stopFlag)break;
