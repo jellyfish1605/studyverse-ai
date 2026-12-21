@@ -14,22 +14,22 @@
 <body>
 <header><div class="brand">KATHA <span>STUDIO</span> AI <span class="tag">FREE CREATOR</span></div><a href="https://github.com/jellyfish1605/studyverse-ai" style="color:#c9baff;font-size:12px;text-decoration:none">Open project ↗</a></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Your independent storytelling workspace</div><h1>Turn a mystery<br>into a movie.</h1><p>Plan a cinematic 90-second story, build nine connected scenes, add your own images and audio, then render a vertical video right in your browser.</p><span class="pill">9:16 vertical</span><span class="pill">90 seconds · 9 scenes</span><span class="pill">Your files stay on your device</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
+<section class="hero"><div><div class="eyebrow">Your independent storytelling workspace</div><h1>Turn a mystery<br>into a movie.</h1><p>Choose a theme, animation style and length. Build a storyboard, add your own images and audio, then render a vertical video in your browser.</p><span class="pill">9:16 vertical</span><span class="pill">1–2 minutes</span><span class="pill">Your files stay on your device</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
 <div class="layout"><div>
 <section class="panel"><h2>01 · Story room</h2><p class="sub">Start with a simple idea. The studio creates an editable original story outline and scene prompts.</p>
 <div class="field"><label>VIDEO TITLE</label><input id="title" value="The Last Light in Hollow Creek" maxlength="90"></div>
 <div class="field"><label>YOUR STORY IDEA</label><textarea id="idea">A young photographer arrives in a quiet mountain village to document an abandoned railway station. Every night, one lamp switches on inside the locked station. The villagers insist the power was disconnected years ago.</textarea></div>
-<div class="two"><div class="field"><label>MOOD</label><select id="mood"><option>Atmospheric mystery</option><option>Supernatural suspense</option><option>Small-town mystery</option><option>Psychological thriller</option><option>Folklore-inspired mystery</option></select></div><div class="field"><label>VISUAL STYLE</label><select id="visual"><option>Realistic cinematic mystery</option><option>Moody neo-noir</option><option>Photorealistic rural thriller</option><option>Dreamlike supernatural cinema</option></select></div></div>
+<div class="two"><div class="field"><label>STORY THEME</label><select id="mood"><option>Romantic</option><option>Horror atmosphere</option><option>Suspense and mystery</option><option>Emotional</option><option>Fantasy adventure</option><option>Comedy</option><option>Mythological</option></select></div><div class="field"><label>VISUAL STYLE</label><select id="visual"><option>Realistic cinematic</option><option>2D animation cartoon</option><option>3D animation</option><option>Anime-inspired 2D</option><option>Ghibli-inspired hand-painted animation</option></select></div></div><div class="two"><div class="field"><label>VIDEO LENGTH</label><select id="duration"><option value="60">1 minute</option><option value="120" selected>2 minutes</option></select></div><div class="field"><label>EXPORT QUALITY</label><select id="quality"><option value="540">Standard · 540p</option><option value="720" selected>HD · 720p</option><option value="1080">Full HD · 1080p (may be slow)</option></select></div></div>
 <div class="actions"><button id="generate">Build my 90-second story</button><button class="secondary" id="save">Save project</button><button class="secondary" id="load">Load saved project</button></div><div class="status" id="storyStatus" aria-live="polite"></div></section>
-<section class="panel"><h2>02 · Nine-scene storyboard</h2><p class="sub">Each scene is 10 seconds. Edit the narration and visual prompt, then add one image for each scene.</p><div id="scenes"><p class="muted">Build your story to create the storyboard.</p></div></section>
+<section class="panel"><h2>02 · Nine-scene storyboard</h2><p class="sub">Each scene is 10 seconds. A 1-minute video uses 6 scenes; a 2-minute video uses 12. Edit prompts and add one image per scene.</p><div id="scenes"><p class="muted">Build your story to create the storyboard.</p></div></section>
 <section class="panel"><h2>03 · Audio & subtitles</h2><p class="sub">Upload audio you own or have permission to use. Keep background music subtle under the narration.</p>
 <div class="field"><label>VOICEOVER / NARRATION AUDIO (OPTIONAL)</label><input type="file" id="voice" accept="audio/*"></div>
 <div class="field"><label>BACKGROUND MUSIC (OPTIONAL — USE LICENSED OR ORIGINAL AUDIO)</label><input type="file" id="music" accept="audio/*"></div>
-<div class="notice">The video renderer mixes your selected audio tracks in your browser. This studio does not generate voices or music automatically. Check the music licence before publishing.</div></section>
-<section class="panel"><h2>04 · Render your vertical video</h2><p class="sub">The renderer uses your nine scene images, on-screen English subtitles and optional audio. For best results, use portrait images and keep this tab open while rendering.</p>
-<div class="actions"><button id="render">Render 90-second video</button><button class="secondary" id="stop" disabled>Stop render</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="renderStatus" aria-live="polite">Ready when all scenes have images.</div><video id="result" controls playsinline class="preview hidden"></video><div class="actions"><a id="download" class="hidden" style="color:#d5c8ff" download="katha-studio-mystery.webm">Download rendered video</a></div><p class="small">Export format: WebM where supported by your browser. Some publishing workflows may require MP4 conversion. Rendering happens on your device and may take time.</p></section>
+<div class="notice">Suggested soundtrack mood: <strong id="musicMood">Gentle romantic instrumental</strong>. This is a recommendation only; upload music you own or have permission to use. Automatic AI music and voice generation are not connected yet.</div></section>
+<section class="panel"><h2>04 · Render your vertical video</h2><p class="sub">The renderer uses your scene images, subtitles and optional audio. For best results, use portrait images and keep this tab open while rendering.</p>
+<div class="actions"><button id="render">Render my video</button><button class="secondary" id="stop" disabled>Stop render</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="renderStatus" aria-live="polite">Ready when all scenes have images.</div><video id="result" controls playsinline class="preview hidden"></video><div class="actions"><a id="download" class="hidden" style="color:#d5c8ff" download="katha-studio-mystery.webm">Download rendered video</a></div><p class="small">Export format: WebM where supported by your browser. Some publishing workflows may require MP4 conversion. Rendering happens on your device and may take time.</p></section>
 </div>
-<aside class="right"><section class="panel"><h2>Live frame preview</h2><p class="sub">A simple preview of your first scene and subtitle.</p><canvas id="previewCanvas" class="preview" width="540" height="960"></canvas><div class="small" id="previewLabel">Scene 1 · 00:00–00:10</div></section><section class="panel"><h2>Creator checklist</h2><p class="small">A strong story needs more than visuals.</p><div id="checklist"><p class="muted small">□ A clear opening hook<br>□ A new clue in each scene<br>□ Understandable narration<br>□ Original ending twist<br>□ Licensed sound and images</p></div></section><section class="panel"><h2>Free workflow</h2><p class="small">1. Write story here.<br>2. Create images using a tool you already have access to, or use your own photos.<br>3. Upload nine images.<br>4. Add your narration and licensed music.<br>5. Render and review before publishing.</p><p class="small">No AI image/video generation API is connected yet. The prompts help you create assets elsewhere; this page handles story planning and browser-based assembly.</p></section></aside></div>
+<aside class="right"><section class="panel"><h2>Live frame preview</h2><p class="sub">A simple preview of your first scene and subtitle.</p><canvas id="previewCanvas" class="preview" width="540" height="960"></canvas><div class="small" id="previewLabel">Scene 1 · 00:00–00:10</div></section><section class="panel"><h2>Creator checklist</h2><p class="small">A strong story needs more than visuals.</p><div id="checklist"><p class="muted small">□ A clear opening hook<br>□ A new clue in each scene<br>□ Understandable narration<br>□ Original ending twist<br>□ Licensed sound and images</p></div></section><section class="panel"><h2>Free workflow</h2><p class="small">1. Enter one story idea.<br>2. Choose theme, style and length.<br>3. Build the storyboard.<br>4. Create or upload 6–12 scene images.<br>5. Add licensed audio and render.</p><p class="small">AI image/video generation and AI upscaling are not connected yet. This version creates prompts and assembles uploaded images into a video; it cannot bypass another service’s free quota.</p></section></aside></div>
 <p class="foot">KATHA STUDIO AI · Independent creator tool · Your uploaded files are processed locally in this browser.</p>
 </main>
 <script>
@@ -49,13 +49,15 @@ var storyTemplates=[
 {t:"The final frame",v:"Final cinematic wide shot of the abandoned station at dawn, platform empty, a single old photograph lying on a bench, the photograph shows the station with the photographer standing in the distance, mysterious amber light, realistic film still, vertical 9:16.",d:"At sunrise, the station was dark. But the photograph now showed someone standing behind the photographer.",s:"At sunrise, the light was gone. The photograph had one new figure."}
 ];
 function makeScenes(){
-var idea=$("idea").value.trim()||"A mysterious event in a quiet town.";
-var title=$("title").value.trim()||"Untitled Mystery";
-scenes=storyTemplates.map(function(x,i){return {title:x.t,visual:x.v,narration:x.d,subtitle:x.s,image:null,duration:10}});
+var idea=$("idea").value.trim()||"A story begins in an unexpected place.";
+var title=$("title").value.trim()||"Untitled Story";
+var count=Number($("duration").value)/10,theme=$("mood").value,style=$("visual").value;
+var styleHint=style==="2D animation cartoon"?"2D cartoon animation, expressive characters":style==="3D animation"?"high-quality 3D animated film look, detailed 3D characters and lighting":style==="Anime-inspired 2D"?"2D anime-inspired animation":style==="Ghibli-inspired hand-painted animation"?"hand-painted 2D animation, painterly backgrounds":"realistic cinematic photography, natural textures and film lighting";
+scenes=Array.from({length:count},function(_,i){var x=storyTemplates[i%storyTemplates.length];return {title:x.t,visual:x.v+" Theme: "+theme+". Visual direction: "+styleHint+". Story premise: "+idea+" Keep character appearance, clothing and locations consistent across all scenes. Vertical 9:16, no text, no watermark.",narration:x.d,subtitle:x.s,image:null,duration:10}});
 scenes[0].narration="Tonight's story: "+title+". "+scenes[0].narration;
-scenes[0].visual += " Story premise: "+idea;
-images=new Array(9).fill(null);renderScenes();drawPreview(0);
-$("storyStatus").textContent="Created 9 connected scene cards. Edit the prompts and narration to match your own story.";
+images=new Array(count).fill(null);renderScenes();drawPreview(0);
+$("storyStatus").textContent="Created "+count+" editable scene cards for your "+$("duration").value+"-second "+theme.toLowerCase()+" story. These are prompts, not generated images.";
+updateMusicMood();
 }
 function renderScenes(){
 var root=$("scenes");root.innerHTML="";
@@ -65,7 +67,7 @@ var thumb=document.createElement("div");thumb.className="thumb";
 if(images[i]){var im=document.createElement("img");im.src=images[i];thumb.appendChild(im)}else{thumb.textContent=String(i+1).padStart(2,"0")}
 var body=document.createElement("div");
 var h=document.createElement("h3");h.textContent="Scene "+(i+1)+" · "+sc.title;
-var time=document.createElement("p");time.textContent="00:"+String(i*10).padStart(2,"0")+" – 00:"+String((i+1)*10).padStart(2,"0")+" · 10 seconds";
+var time=document.createElement("p");time.textContent="Scene "+(i+1)+" · "+(i*10)+"–"+((i+1)*10)+" sec";
 var vis=document.createElement("textarea");vis.value=sc.visual;vis.setAttribute("aria-label","Scene "+(i+1)+" visual prompt");vis.addEventListener("input",function(){sc.visual=vis.value});
 var nar=document.createElement("textarea");nar.value=sc.narration;nar.setAttribute("aria-label","Scene "+(i+1)+" narration");nar.addEventListener("input",function(){sc.narration=nar.value;sc.subtitle=sc.narration});
 var file=document.createElement("input");file.type="file";file.accept="image/*";file.setAttribute("aria-label","Upload image for scene "+(i+1));file.addEventListener("change",function(){var f=file.files&&file.files[0];if(!f)return;if(images[i])URL.revokeObjectURL(images[i]);images[i]=URL.createObjectURL(f);sc.image=f;renderScenes();drawPreview(i)});
@@ -95,44 +97,46 @@ $("music").addEventListener("change",function(){if(musicURL)URL.revokeObjectURL(
 function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
 async function renderVideo(){
 if(rendering)return;if(!scenes.length){$("renderStatus").textContent="Build your storyboard first.";return}
-var missing=images.filter(Boolean).length;if(missing!==9){$("renderStatus").textContent="Please upload an image for each of the 9 scenes. Uploaded: "+missing+"/9.";return}
+var missing=images.filter(Boolean).length;if(missing!==scenes.length){$("renderStatus").textContent="Please upload an image for each scene. Uploaded: "+missing+"/"+scenes.length+".";return}
 if(!window.MediaRecorder||!$("previewCanvas").captureStream){$("renderStatus").textContent="This browser does not support in-browser video rendering. Try an updated Chrome browser.";return}
 rendering=true;stopFlag=false;$("render").disabled=true;$("stop").disabled=false;$("download").classList.add("hidden");$("result").classList.add("hidden");
-var canvas=document.createElement("canvas");canvas.width=540;canvas.height=960;var ctx=canvas.getContext("2d");
-var stream=canvas.captureStream(24),audioCtx=null,voiceEl=null,musicEl=null,recorder=null,chunks=[];
+var canvas=document.createElement("canvas");var exportWidth=Number($("quality").value);canvas.width=exportWidth;canvas.height=Math.round(exportWidth*16/9);var ctx=canvas.getContext("2d");
+var stream=canvas.captureStream(24),audioCtx=null,voiceEl=null,musicEl=null,recorder=null,chunks=[],totalMs=scenes.length*10000;
 try{
 if(voiceURL||musicURL){audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();var dest=audioCtx.createMediaStreamDestination();stream.addTrack(dest.stream.getAudioTracks()[0]);
 if(voiceURL){voiceEl=new Audio(voiceURL);voiceEl.crossOrigin="anonymous";voiceEl.volume=1;var vs=audioCtx.createMediaElementSource(voiceEl);vs.connect(dest);vs.connect(audioCtx.destination)}
 if(musicURL){musicEl=new Audio(musicURL);musicEl.loop=true;musicEl.volume=.22;var ms=audioCtx.createMediaElementSource(musicEl);var gain=audioCtx.createGain();gain.gain.value=.22;ms.connect(gain);gain.connect(dest);gain.connect(audioCtx.destination)}
 }
 var mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
-recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:exportWidth>=1080?8000000:(exportWidth>=720?5000000:2500000)});recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
 var stopped=new Promise(function(resolve){recorder.onstop=resolve});
 recorder.start(1000);if(voiceEl){await voiceEl.play()}if(musicEl){await musicEl.play()}
 var loaded=[];
-for(var i=0;i<9;i++){var im=new Image();im.src=images[i];await new Promise(function(resolve,reject){im.onload=resolve;im.onerror=reject});loaded.push(im)}
-for(var s=0;s<9;s++){
+for(var i=0;i<scenes.length;i++){var im=new Image();im.src=images[i];await new Promise(function(resolve,reject){im.onload=resolve;im.onerror=reject});loaded.push(im)}
+for(var s=0;s<scenes.length;s++){
 var start=Date.now(),duration=10000;
 while(Date.now()-start<duration&&!stopFlag){
 var elapsed=Date.now()-start,fade=Math.min(1,elapsed/700);
-ctx.fillStyle="#090812";ctx.fillRect(0,0,540,960);ctx.save();ctx.globalAlpha=fade;cover(ctx,loaded[s],540,960);ctx.restore();
+ctx.fillStyle="#090812";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.save();ctx.globalAlpha=fade;cover(ctx,loaded[s],canvas.width,canvas.height);ctx.restore();
 var shade=ctx.createLinearGradient(0,500,0,960);shade.addColorStop(0,"#07061100");shade.addColorStop(1,"#070611f2");ctx.fillStyle=shade;ctx.fillRect(0,0,540,960);
-ctx.textAlign="center";ctx.fillStyle="#e6d9ff";ctx.font="bold 15px system-ui";ctx.fillText("KATHA STUDIO AI",270,70);
-ctx.fillStyle="#fff";ctx.font="bold 29px system-ui";wrapText(ctx,scenes[s].subtitle||scenes[s].narration,270,760,450,39);
-ctx.font="16px system-ui";ctx.fillStyle="#e4dff4";ctx.fillText("SCENE "+(s+1)+" / 9",270,910);
-var pct=Math.min(100,((s*10000+elapsed)/90000)*100);$("bar").style.width=pct+"%";$("renderStatus").textContent="Rendering scene "+(s+1)+" of 9 · "+Math.floor(pct)+"%";
+ctx.textAlign="center";ctx.fillStyle="#e6d9ff";ctx.font="bold "+Math.round(canvas.width*.028)+"px system-ui";ctx.fillText("KATHA STUDIO AI",canvas.width/2,Math.round(canvas.height*.073));
+ctx.fillStyle="#fff";ctx.font="bold "+Math.round(canvas.width*.054)+"px system-ui";wrapText(ctx,scenes[s].subtitle||scenes[s].narration,canvas.width/2,Math.round(canvas.height*.79),canvas.width*.83,Math.round(canvas.width*.072));
+ctx.font=Math.round(canvas.width*.03)+"px system-ui";ctx.fillStyle="#e4dff4";ctx.fillText("SCENE "+(s+1)+" / "+scenes.length,canvas.width/2,canvas.height-50);
+var pct=Math.min(100,((s*10000+elapsed)/totalMs)*100);$("bar").style.width=pct+"%";$("renderStatus").textContent="Rendering scene "+(s+1)+" of 9 · "+Math.floor(pct)+"%";
 await wait(90);
 }
 if(stopFlag)break;
 }
 if(recorder.state!=="inactive")recorder.stop();await stopped;
-var blob=new Blob(chunks,{type:mime});var url=URL.createObjectURL(blob);$("result").src=url;$("result").classList.remove("hidden");$("download").href=url;$("download").classList.remove("hidden");$("renderStatus").textContent=stopFlag?"Render stopped. Partial preview is available.":"Finished! Your browser rendered a WebM video. Play it back before publishing.";$("bar").style.width=stopFlag?"0%":"100%";
+var blob=new Blob(chunks,{type:mime});var url=URL.createObjectURL(blob);$("result").src=url;$("result").classList.remove("hidden");$("download").href=url;$("download").classList.remove("hidden");$("renderStatus").textContent=stopFlag?"Render stopped. Partial preview is available.":"Finished! Your browser rendered your selected-length WebM video. Play it back before publishing.";$("bar").style.width=stopFlag?"0%":"100%";
 }catch(err){if(recorder&&recorder.state!=="inactive")recorder.stop();$("renderStatus").textContent="Render could not finish: "+(err&&err.message?err.message:"browser error")+". Try fewer/lighter images or another updated browser."}
 finally{if(voiceEl)voiceEl.pause();if(musicEl)musicEl.pause();if(audioCtx)audioCtx.close();stream.getTracks().forEach(function(t){t.stop()});rendering=false;$("render").disabled=false;$("stop").disabled=true}
 }
 $("render").addEventListener("click",renderVideo);$("stop").addEventListener("click",function(){stopFlag=true;$("renderStatus").textContent="Stopping after the current frame…"});
+function updateMusicMood(){var m=$("mood").value;var labels={"Romantic":"Gentle romantic instrumental / warm piano","Horror atmosphere":"Dark ambient suspense textures","Suspense and mystery":"Tense cinematic pulses / mysterious ambience","Emotional":"Soft piano / emotional orchestral ambience","Fantasy adventure":"Magical orchestral ambience","Comedy":"Light playful instrumental","Mythological":"Devotional orchestral / traditional instrumental"};$("musicMood").textContent=labels[m]||"Music that matches your story";}
+$("mood").addEventListener("change",updateMusicMood);$("duration").addEventListener("change",function(){$("storyStatus").textContent="Length changed. Tap Build my 90-second story again to update scenes."});
 $("title").addEventListener("input",function(){if(scenes.length)drawPreview(0)});
-makeScenes();
+updateMusicMood();makeScenes();
 })();
 </script>
 </body>
