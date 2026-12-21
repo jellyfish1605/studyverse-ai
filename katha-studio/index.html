@@ -18,7 +18,7 @@ header{padding:14px max(18px,calc((100vw - 1120px)/2))}
 .hero h1{font-size:clamp(30px,5vw,48px)}
 .heroart{display:none}
 .layout{grid-template-columns:1fr}
-.right{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;order:2}
+.right{display:none}
 .right .panel{margin:0}
 .layout>div{order:1}
 .panel{padding:22px;margin-bottom:16px;border-radius:18px}
@@ -35,7 +35,7 @@ header{padding:14px max(18px,calc((100vw - 1120px)/2))}
 .field label,.scene label{font-size:14px;color:#e3ddf3}
 .stepTitle{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .stepNum{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#a18aff;color:#171326;font-weight:900}
-.bigAction{width:100%;padding:15px;font-size:16px;margin-top:10px}
+.bigAction{width:100%;padding:15px;font-size:16px;margin-top:10px}#render{width:100%;min-height:58px;font-size:18px}
 .uploadBox{border:2px dashed #665b82;background:#12111d;border-radius:14px;padding:16px;margin:10px 0}
 .promptLabel{display:block;font-size:13px;font-weight:850;letter-spacing:.04em;margin:13px 0 6px;color:#cfc5f4}
 .promptNote{font-size:12px;color:#aaa6c2;margin:4px 0 10px}
@@ -45,22 +45,22 @@ header{padding:14px max(18px,calc((100vw - 1120px)/2))}
 <body>
 <header><div class="brand">KATHA <span>STUDIO</span> AI <span class="tag">FREE CREATOR</span></div><a href="https://github.com/jellyfish1605/studyverse-ai" style="color:#c9baff;font-size:12px;text-decoration:none">Open project ↗</a></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">ONE PROMPT · ONE SIMPLE WORKFLOW</div><h1>Create your video<br>step by step.</h1><p>Just write your idea below. Then follow the big numbered steps. Each scene tells you exactly where to paste prompts and where to upload images.</p><span class="pill">9:16 vertical</span><span class="pill">1–2 minutes</span><span class="pill">Your files stay on your device</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
+<section class="hero"><div><div class="eyebrow">ONE PROMPT · ONE SIMPLE WORKFLOW</div><h1>Create your story<br>in 3 simple steps.</h1><p>Write your idea, add pictures from your Gallery, then create your video. Everything is arranged in one easy workflow.</p><span class="pill">Step 1 · Write</span><span class="pill">Step 2 · Add pictures</span><span class="pill">Step 3 · Create video</span></div><div class="heroart"><div class="moon">☾</div><small>EVERY SHADOW HAS A STORY</small></div></section>
 <div class="layout"><div>
-<section class="panel"><div class="stepTitle"><span class="stepNum">1</span><h2>WRITE YOUR STORY PROMPT</h2></div><p class="sub">Write one simple idea. Example: “A little girl discovers a secret door in her grandmother’s house.”
+<section class="panel"><div class="stepTitle"><span class="stepNum">1</span><h2>WRITE YOUR STORY</h2></div><p class="sub">Write just a few lines about what you want. The studio will prepare scene prompts for you.
 <div class="field"><label>VIDEO TITLE (OPTIONAL)</label><input id="title" value="The Last Light in Hollow Creek" maxlength="90"></div>
 <div class="field"><label>PASTE YOUR ONE STORY PROMPT HERE</label><textarea id="idea">A young photographer arrives in a quiet mountain village to document an abandoned railway station. Every night, one lamp switches on inside the locked station. The villagers insist the power was disconnected years ago.</textarea></div>
 <div class="two"><div class="field"><label>STORY THEME</label><select id="mood"><option>Romantic</option><option>Horror atmosphere</option><option>Suspense and mystery</option><option>Emotional</option><option>Fantasy adventure</option><option>Comedy</option><option>Mythological</option></select></div><div class="field"><label>VISUAL STYLE</label><select id="visual"><option>Realistic cinematic</option><option>2D animation cartoon</option><option>3D animation</option><option>Anime-inspired 2D</option><option>Ghibli-inspired hand-painted animation</option></select></div></div><div class="two"><div class="field"><label>VIDEO LENGTH</label><select id="duration"><option value="60">1 minute</option><option value="120" selected>2 minutes</option></select></div><div class="field"><label>EXPORT QUALITY</label><select id="quality"><option value="540">Standard · 540p</option><option value="720" selected>HD · 720p</option><option value="1080">Full HD · 1080p (may be slow)</option></select></div></div>
-<div class="actions"><button id="generate">✨ GENERATE STORY + IMAGE PROMPTS + VIDEO PROMPTS</button><button class="secondary" id="save">Save project</button><button class="secondary" id="load">Load saved project</button></div><div class="status" id="storyStatus" aria-live="polite"></div></section>
-<section class="panel"><div class="stepTitle"><span class="stepNum">2</span><h2>YOUR SCENES & IMAGE UPLOADS</h2></div><p class="sub">For every scene: copy the IMAGE PROMPT into an image generator, then upload the image in the upload box below it. Image generation is not connected inside this website yet.</p><div id="scenes"><p class="muted">First paste your idea above and tap GENERATE STORY + IMAGE PROMPTS + VIDEO PROMPTS.</p></div></section>
-<section class="panel"><div class="stepTitle"><span class="stepNum">3</span><h2>ADD VOICE & MUSIC</h2></div><p class="sub">Upload audio you own or have permission to use. Keep background music subtle under the narration.</p>
+<div class="actions"><button id="generate">✨ CREATE MY STORY & SCENE PROMPTS</button><button class="secondary" id="save">Save project</button><button class="secondary" id="load">Load saved project</button></div><div class="status" id="storyStatus" aria-live="polite"></div></section>
+<section class="panel"><div class="stepTitle"><span class="stepNum">2</span><h2>ADD YOUR IMAGES</h2></div><p class="sub">For each scene, tap the upload box and choose a picture from your tablet Gallery. First create/save the pictures using the image prompts shown below.</p><div id="scenes"><p class="muted">First write your idea in Step 1 and tap “Create My Story & Scene Prompts.”</p></div></section>
+<section class="panel"><div class="stepTitle"><span class="stepNum">3</span><h2>CREATE YOUR VIDEO</h2></div><p class="sub">Add voice or music if you want, then press the big button to make your video.</p><h3 style="margin:20px 0 5px;font-size:16px">Optional: add voice and music</h3><p class="sub">Upload audio you own or have permission to use. Keep background music subtle under the narration.</p>
 <div class="field"><label>VOICEOVER / NARRATION AUDIO (OPTIONAL)</label><input type="file" id="voice" accept="audio/*"></div>
 <div class="field"><label>BACKGROUND MUSIC (OPTIONAL — USE LICENSED OR ORIGINAL AUDIO)</label><input type="file" id="music" accept="audio/*"></div>
 <div class="notice">Suggested soundtrack mood: <strong id="musicMood">Gentle romantic instrumental</strong>. This is a recommendation only; upload music you own or have permission to use. Automatic AI music and voice generation are not connected yet.</div></section>
 <section class="panel"><div class="stepTitle"><span class="stepNum">4</span><h2>MAKE YOUR FINAL VIDEO</h2></div><p class="sub">When you have uploaded an image for every scene, add audio if you want and press Render My Video.</p>
-<div class="actions"><button id="render">🎬 RENDER MY VIDEO</button><button class="secondary" id="stop" disabled>Stop render</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="renderStatus" aria-live="polite">Ready when all scenes have images.</div><video id="result" controls playsinline class="preview hidden"></video><div class="actions"><a id="download" class="hidden" style="color:#d5c8ff" download="katha-studio-mystery.webm">Download rendered video</a></div><p class="small">Export format: WebM where supported by your browser. Some publishing workflows may require MP4 conversion. Rendering happens on your device and may take time.</p></section>
+<div class="actions"><button id="render">🎬 CREATE MY VIDEO</button><button class="secondary" id="stop" disabled>Stop render</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="renderStatus" aria-live="polite">Upload your scene pictures, then create your video.</div><video id="result" controls playsinline class="preview hidden"></video><div class="actions"><a id="download" class="hidden" style="color:#d5c8ff" download="katha-studio-mystery.webm">⬇ DOWNLOAD VIDEO</a></div><p class="small">Export format: WebM where supported by your browser. Some publishing workflows may require MP4 conversion. Rendering happens on your device and may take time.</p></section>
 </div>
-<aside class="right"><section class="panel"><h2>Live frame preview</h2><p class="sub">Your first scene will appear here after you upload its image.</p><canvas id="previewCanvas" class="preview" width="540" height="960"></canvas><div class="small" id="previewLabel">Scene 1 · 00:00–00:10</div></section><section class="panel"><h2>YOUR PROGRESS</h2><p class="small">A strong story needs more than visuals.</p><div id="checklist"><p class="muted small">□ A clear opening hook<br>□ A new clue in each scene<br>□ Understandable narration<br>□ Original ending twist<br>□ Licensed sound and images</p></div></section><section class="panel"><h2>HOW TO USE THIS STUDIO</h2><p class="small">1. Enter one story idea.<br>2. Choose theme, style and length.<br>3. Build the storyboard.<br>4. Create or upload 6–12 scene images.<br>5. Add licensed audio and render.</p><p class="small">Important: AI image generation, AI video animation, voice generation and AI upscaling are not connected yet. This version creates clear prompts and can assemble uploaded images into a video. The “copy prompt” buttons help you use another generator.</p></section></aside></div>
+<div class="hidden" aria-hidden="true"><canvas id="previewCanvas" width="540" height="960"></canvas><div id="previewLabel">Scene 1</div><div id="checklist"></div></div></div>
 <p class="foot">KATHA STUDIO AI · Independent creator tool · Your uploaded files are processed locally in this browser.</p>
 </main>
 <script>
@@ -127,8 +127,8 @@ $("voice").addEventListener("change",function(){if(voiceURL)URL.revokeObjectURL(
 $("music").addEventListener("change",function(){if(musicURL)URL.revokeObjectURL(musicURL);musicURL=this.files[0]?URL.createObjectURL(this.files[0]):""});
 function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
 async function renderVideo(){
-if(rendering)return;if(!scenes.length){$("renderStatus").textContent="Build your storyboard first.";return}
-var missing=images.filter(Boolean).length;if(missing!==scenes.length){$("renderStatus").textContent="UPLOAD ONE IMAGE FOR EACH SCENE BEFORE RENDERING. Uploaded: "+missing+"/"+scenes.length+".";return}
+if(rendering)return;if(!scenes.length){$("renderStatus").textContent="Complete Step 1 first to create your scenes.";return}
+var missing=images.filter(Boolean).length;if(missing!==scenes.length){$("renderStatus").textContent="Please add a picture to every scene first. Pictures added: "+missing+"/"+scenes.length+".";return}
 if(!window.MediaRecorder||!$("previewCanvas").captureStream){$("renderStatus").textContent="This browser does not support in-browser video rendering. Try an updated Chrome browser.";return}
 rendering=true;stopFlag=false;$("render").disabled=true;$("stop").disabled=false;$("download").classList.add("hidden");$("result").classList.add("hidden");
 var canvas=document.createElement("canvas");var exportWidth=Number($("quality").value);canvas.width=exportWidth;canvas.height=Math.round(exportWidth*16/9);var ctx=canvas.getContext("2d");
